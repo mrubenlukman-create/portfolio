@@ -593,7 +593,7 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
 
 <div class="lb" id="lb"><button class="x" aria-label="Close">✕</button><button class="nv pv" aria-label="Previous">‹</button><img id="lbi" alt=""><button class="nv nx" aria-label="Next">›</button><div class="ct" id="lbc"></div><a class="btn s lbl" id="lbl" target="_blank" rel="noopener" hidden>View original ↗</a></div>
 <div class="toast" id="toast">Email copied</div>
-<button type="button" class="bgm" id="bgm" aria-pressed="false" title="Background music: Dreaming Pixels by HamRane (YouTube, no copyright)"><i>♪</i><span>Music off</span></button>
+<button type="button" class="bgm" id="bgm" aria-pressed="true" title="Background music: Dreaming Pixels by HamRane (YouTube, no copyright)"><i>♪</i><span>Music on</span></button>
 <div id="bgmplayer" aria-hidden="true"></div>
 
 <script src="art-data.js"></script>
@@ -765,12 +765,20 @@ var n=document.querySelector('.qn');if(n)n.addEventListener('click',function(){s
 sc.forEach(function(s){s.addEventListener('click',function(e){if(e.target.closest('.qbox'))show(cur+1)})});})();
 </script>
 <script>
-(function(){var btn=document.getElementById('bgm'),lab=btn.querySelector('span'),yt=null,ready=false,want=false,loading=false,VOL=18;
+(function(){var btn=document.getElementById('bgm'),lab=btn.querySelector('span'),yt=null,ready=false,want=true,VOL=18,gest=false;
+try{if(sessionStorage.getItem('bgm')==='off')want=false}catch(e){}
 function ui(){btn.classList.toggle('on',want);btn.setAttribute('aria-pressed',want);lab.textContent=want?'Music on':'Music off'}
+function save(){try{sessionStorage.setItem('bgm',want?'on':'off')}catch(e){}}
+function playing(){return ready&&yt.getPlayerState&&yt.getPlayerState()===1}
+function go(){if(ready&&want){yt.setVolume(VOL);yt.playVideo()}}
 function mk(){yt=new YT.Player('bgmplayer',{width:'1',height:'1',videoId:'PCj6VaaZKuI',playerVars:{playsinline:1,controls:0,disablekb:1,loop:1,playlist:'PCj6VaaZKuI',rel:0,modestbranding:1},events:{onReady:function(){ready=true;yt.setVolume(VOL);if(want)yt.playVideo()},onError:function(){want=false;ui();lab.textContent='Music unavailable'}}})}
-function load(){if(loading)return;loading=true;window.onYouTubeIframeAPIReady=mk;var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=function(){loading=false;want=false;ui();lab.textContent='Music unavailable'};document.head.appendChild(s)}
-btn.addEventListener('click',function(){want=!want;ui();if(want){if(!yt&&!loading)load();else if(ready){yt.setVolume(VOL);yt.playVideo()}}else if(ready){yt.pauseVideo()}});
-document.addEventListener('visibilitychange',function(){if(!ready)return;if(document.hidden)yt.pauseVideo();else if(want)yt.playVideo()});
+var s=document.createElement('script');window.onYouTubeIframeAPIReady=mk;s.src='https://www.youtube.com/iframe_api';s.onerror=function(){want=false;ui();lab.textContent='Music unavailable'};document.head.appendChild(s);
+ui();
+/* browsers block sound until the visitor interacts, so the music starts on the first tap, click or key press */
+function first(e){if(gest)return;gest=true;['pointerdown','keydown','touchend'].forEach(function(t){removeEventListener(t,first,true)});if(e.target&&e.target.closest&&e.target.closest('#bgm'))return;go()}
+['pointerdown','keydown','touchend'].forEach(function(t){addEventListener(t,first,true)});
+btn.addEventListener('click',function(){if(want&&ready&&!playing()){go();return}want=!want;save();ui();if(want)go();else if(ready)yt.pauseVideo()});
+document.addEventListener('visibilitychange',function(){if(!ready)return;if(document.hidden)yt.pauseVideo();else if(want&&gest)yt.playVideo()});
 })();
 </script>
 </body>
