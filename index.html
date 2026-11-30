@@ -432,11 +432,11 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
   <p class="sub" style="margin:-6px 0 20px;font-size:16px">Making levels is half the job. The other half is making level work faster for the whole team.</p>
   <div class="tools">
     <div class="card feat">
-      <div><div class="em">🛠️</div><h3>Brick Smash level loader</h3>
-        <p>A small desktop tool I built for testing levels faster. Paste a level's JSON, press Load, and it opens in the emulator, so you can test a level without needing a test phone. My team uses it to create and review Brick Smash levels, and it works for any game that stores its level data as JSON.</p>
+      <div><div class="em">🛠️</div><h3>JSON tool</h3>
+        <p>A small desktop tool I built for testing levels faster. Paste a level's JSON, press Load, and it opens in the emulator, so you can test a level without needing a test phone. My team uses it to create and review levels, and it works for any game that stores its level data as JSON.</p>
         <div class="chips" style="margin-top:16px"><span class="chip n">JSON → emulator</span><span class="chip">No test phone needed</span><span class="chip">Works with any JSON-level game</span></div><p style="margin-top:18px"><a class="btn p" href="#/case">Read the case study</a></p></div>
       <figure class="tool-fig">
-        <video class="tool-video" muted loop playsinline preload="metadata" poster="assets/tools/level-loader-poster.jpg" width="960" height="764" aria-label="Screen recording of the Brick Smash level loader: level JSON is pasted, Load is pressed, and the level builds in the emulator">
+        <video class="tool-video" muted loop playsinline preload="metadata" poster="assets/tools/level-loader-poster.jpg" width="960" height="764" aria-label="Screen recording of the JSON tool: level JSON is pasted, Load is pressed, and the level builds in the emulator">
           <source src="assets/tools/level-loader-demo.mp4" type="video/mp4"><source src="assets/tools/level-loader-demo.webm" type="video/webm">
         </video>
         <figcaption>A real run: paste the JSON, press Load, and the level builds in the emulator. 27 seconds, no sound. Click to pause.</figcaption>
@@ -449,64 +449,52 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
 </div></section>
 
 <!-- ============ CASE STUDY ============ -->
-<section class="view" id="v-case"><header class="phead"><div class="wrap"><span class="eyebrow">Case study · Brick Smash</span><h2>From a level idea to <em>a tested level.</em></h2><p class="sub">How I design, load, playtest and tune physics-puzzle levels, and the tool I built to make that loop faster.</p></div></header><div class="wrap body case">
+<section class="view" id="v-case"><header class="phead"><div class="wrap"><span class="eyebrow">Case study · Angry Smash</span><h2>400+ levels, <em>11 mechanics.</em></h2><p class="sub">How I design, test and tune physics-puzzle levels so every shot feels fair and every collapse feels earned.</p></div></header><div class="wrap body case">
 
   <div class="case-facts reveal">
-    <div><span>Role</span><b>Level Designer · Playtester · Tool Builder</b></div>
+    <div><span>Role</span><b>Level Designer</b></div>
     <div><span>Studio</span><b>Tripledot Studios</b></div>
-    <div><span>Game</span><b>Brick Smash, physics puzzle</b></div>
-    <div><span>My share</span><b>11 levels created · 158 levels reviewed</b></div>
+    <div><span>Game</span><b>Angry Smash, physics puzzle</b></div>
+    <div><span>My share</span><b>400+ levels created and updated</b></div>
   </div>
 
-  <h3 class="sec-title">The problem</h3>
-  <p class="case-p">A physics-puzzle level is only good once you have played it. Every change to a level (a table nudged, a shot removed) has to be tested, and testing meant getting the level onto a device. That made each iteration slow, and it made it hard for the whole team to review levels quickly.</p>
+  <h3 class="sec-title">The challenge</h3>
+  <p class="case-p">Angry Smash is a physics puzzle: you aim a cannon and the structure in front of you collapses under gravity. That makes every level a small system. The same shot can clear a tower or do almost nothing, so a level only works when its structure, its materials and its shot count are balanced against each other. With 400+ levels, that balance had to hold across many different mechanics.</p>
 
-  <h3 class="sec-title">What a level is</h3>
-  <p class="case-p">In Brick Smash a level is data. One file describes the shot limit, the difficulty, which projectiles you get, and the stages. A stage holds the tables and the items on them, and each table has a position, rotation, size, height, tilt and optional movement. Because it is just data, I can design and adjust a level without touching the game build.</p>
-  <pre class="case-code" aria-label="Trimmed example of a level file">{
-  "name": "AI_Level_870",
-  "level_id": 870,
-  "shot_limit": 20,
-  "difficulty": 1,
-  "projectiles": { "cannon": { "count": 20, "enabled": true }, ... },
-  "stages": [{
-    "stage_id": 1,
-    "tables": [{ "pos": [0, 0, 20], "sx": 6, "sz": 2, "h": 2,
-                 "move_x": { "enabled": true, "min": 3, "max": -3, "duration": 16 } }],
-    "items": [ ... ]
-  }]
-}</pre>
-  <p class="legal" style="margin-top:8px">Trimmed example of the level format.</p>
+  <h3 class="sec-title">11 mechanics to design with</h3>
+  <p class="case-p" style="margin-bottom:16px">Each mechanic changes how a structure falls, so each one needs its own way of building a fair level.</p>
+  <div class="chips"><span class="chip n">Glass</span><span class="chip n">Ice</span><span class="chip n">TNT</span><span class="chip n">Propeller</span><span class="chip n">Multi-table</span><span class="chip">and 6 more</span></div>
 
   <h3 class="sec-title">How I work a level</h3>
   <div class="case-steps">
-    <div class="card reveal"><span class="n">1</span><h3>Design</h3><p>Lay out the stage: where the tables sit, what moves, how many shots the player gets, and how hard the level should be.</p></div>
-    <div class="card reveal"><span class="n">2</span><h3>Load</h3><p>Paste the level JSON into my loader tool and press Load. The level builds in the emulator in seconds, with no test phone needed.</p></div>
-    <div class="card reveal"><span class="n">3</span><h3>Playtest and rate</h3><p>Play it for real. For reviews I give a fun rating plus written feedback, which I did for 158 levels.</p></div>
-    <div class="card reveal"><span class="n">4</span><h3>Tune</h3><p>Adjust physics, difficulty and structure until shots feel fair and the destruction feels rewarding, then send it back for another pass.</p></div>
-  </div>
-
-  <h3 class="sec-title">The tool that closed the loop</h3>
-  <div class="card feat" style="grid-column:auto">
-    <div class="case-tool">
-      <div><h3>Brick Smash level loader</h3><p>A small desktop tool I built. Paste a level's JSON, press Load, and it opens in the emulator. The team uses it to create and review levels, and it works for any game that stores its levels as JSON.</p>
-      <div class="chips" style="margin-top:16px"><span class="chip n">JSON → emulator</span><span class="chip">No test phone needed</span></div>
-      <p style="margin-top:18px"><a class="btn s" href="#/games">See the demo clip</a></p></div>
-      <figure class="tool-fig"><img src="assets/tools/level-loader-poster.jpg" alt="The Brick Smash level loader next to the emulator" width="960" height="764" loading="lazy"></figure>
-    </div>
+    <div class="card reveal"><span class="n">1</span><h3>Design</h3><p>Pick the mechanic and build the structure: what holds it up, what breaks first, and where the payoff is.</p></div>
+    <div class="card reveal"><span class="n">2</span><h3>Play it</h3><p>Play the level myself, again and again, to see how it really falls and whether the first shot teaches something.</p></div>
+    <div class="card reveal"><span class="n">3</span><h3>Tune</h3><p>Adjust difficulty and structure until shots feel fair and the destruction feels rewarding.</p></div>
+    <div class="card reveal"><span class="n">4</span><h3>Approve</h3><p>Send it through review. Levels that pass go into the publish order.</p></div>
   </div>
 
   <h3 class="sec-title">Result</h3>
   <div class="stats case-stats">
-    <div class="stat reveal"><b data-n="11">0</b><span>Brick Smash levels created</span></div>
-    <div class="stat reveal"><b data-n="158">0</b><span>levels playtested and reviewed</span></div>
-    <div class="stat reveal"><b data-n="400" data-s="+">0</b><span>Angry Smash levels, 11 mechanics</span></div>
-    <div class="stat reveal"><b data-n="313">0</b><span>placed in the publish order, none flagged for redo</span></div>
+    <div class="stat reveal"><b data-n="400" data-s="+">0</b><span>levels created and updated</span></div>
+    <div class="stat reveal"><b data-n="11">0</b><span>mechanics</span></div>
+    <div class="stat reveal"><b data-n="313">0</b><span>placed in the publish order</span></div>
+    <div class="stat reveal"><b data-n="0">0</b><span>flagged for redo</span></div>
   </div>
 
   <h3 class="sec-title">In the game</h3>
-  <div class="case-shots"><img src="assets/appstore/brick-smash/2.jpg" alt="Brick Smash screenshot" loading="lazy"><img src="assets/appstore/brick-smash/4.jpg" alt="Brick Smash screenshot" loading="lazy"><img src="assets/appstore/brick-smash/6.jpg" alt="Brick Smash screenshot" loading="lazy"></div>
-  <p class="case-p" style="margin-top:26px"><a class="btn p" href="#/play">Play my prototypes</a> <a class="btn s" href="#/contact">Get in touch</a></p>
+  <div class="case-shots"><img src="assets/appstore/angry-smash/2.jpg" alt="Angry Smash screenshot" loading="lazy"><img src="assets/appstore/angry-smash/4.jpg" alt="Angry Smash screenshot" loading="lazy"><img src="assets/appstore/angry-smash/6.jpg" alt="Angry Smash screenshot" loading="lazy"></div>
+
+  <h3 class="sec-title">Tools I built for the team</h3>
+  <div class="card feat" style="grid-column:auto">
+    <div class="case-tool">
+      <div><h3>JSON tool</h3><p>A small desktop tool I built for testing levels faster. Paste a level's JSON, press Load, and it opens in the emulator, so there's no need for a test phone. It works with any game that stores its level data as JSON.</p>
+      <div class="chips" style="margin-top:16px"><span class="chip n">JSON → emulator</span><span class="chip">No test phone needed</span></div>
+      <p style="margin-top:18px"><a class="btn s" href="#/games">See the demo clip</a></p></div>
+      <figure class="tool-fig"><img src="assets/tools/level-loader-poster.jpg" alt="The JSON tool next to the emulator" width="960" height="764" loading="lazy"></figure>
+    </div>
+  </div>
+
+  <p class="case-p" style="margin-top:34px"><a class="btn p" href="#/play">Play my prototypes</a> <a class="btn s" href="#/contact">Get in touch</a></p>
   <p class="legal">Game names and screenshots belong to Tripledot Studios Limited and are shown to document my work.</p>
 </div></section>
 
@@ -581,7 +569,7 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
   <h3 class="sec-title" style="margin-top:72px">What I can help with</h3>
   <div class="tools help">
     <div class="card"><div class="em">🎯</div><h3>Level design</h3><p>Physics-puzzle levels, difficulty tuning and playtesting for live mobile games. 400+ levels shipped in Angry Smash, plus level reviews for Brick Smash.</p></div>
-    <div class="card"><div class="em">🛠️</div><h3>Tools &amp; prototypes</h3><p>Level loaders, auto-play testing and playable prototypes that speed up production and let ideas be tried in the browser.</p></div>
+    <div class="card"><div class="em">🛠️</div><h3>Tools &amp; prototypes</h3><p>JSON tool, auto-play testing and playable prototypes that speed up production and let ideas be tried in the browser.</p></div>
     <div class="card"><div class="em">🎨</div><h3>AI-assisted art</h3><p>Visual assets and videos for puzzle games, made with generative AI tools like Scenario, plus a design background in branding and social content.</p></div>
   </div>
 </div></section>
@@ -611,7 +599,7 @@ const GAMES={
   pts:['Created and updated 400+ levels across 11 mechanics: glass, ice, TNT, propeller, multi-table and more.','313 levels placed in the publish order, with none flagged for redo.','Tuned level difficulty and structure so shots feel fair and destruction feels rewarding.']},
  brick:{el:'g-brick',slug:'brick-smash',n:8,name:'Brick Smash',full:'Brick Smash – Puzzle Game',url:'https://apps.apple.com/us/app/brick-smash-puzzle-game/id6823085361',play:'https://play.google.com/store/apps/details?id=com.tripledot.bricksmash',
   role:'Level Designer · Playtester · Tool Builder',chips:[['158','levels reviewed'],['11','levels created']],tags:['Physics puzzle','Toy bricks','Cannon'],
-  pts:['Tuned physics, playtested and reviewed levels: fun ratings plus written feedback on 158 levels.','Created 11 levels myself.','Built a Brick Smash level JSON tool and an auto-play testing kit that speed up level creation and review for the team.']},
+  pts:['Tuned physics, playtested and reviewed levels: fun ratings plus written feedback on 158 levels.','Created 11 levels myself.','Built a level JSON tool (it works with any game that stores levels as JSON) and an auto-play testing kit that speed up level creation and review for the team.']},
  puzzle:{el:'g-puzzle',slug:'puzzle-solitaire',n:5,name:'Puzzle Solitaire',full:'Puzzle Solitaire',url:'https://apps.apple.com/us/app/puzzle-solitaire/id6757487581',play:'https://play.google.com/store/apps/details?id=com.tripledot.jigsawsolitaire',
   role:'AI Artist',chips:[['583','AI videos'],['582','QA approved'],['543','QA verified']],tags:['Solitaire','Picture puzzle','Card game'],
   pts:['Created visual assets for the game as an AI artist.','Generated 583 AI videos with Scenario: 582 approved by QA review, 543 QA verified.']}
