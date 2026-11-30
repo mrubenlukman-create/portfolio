@@ -155,19 +155,7 @@ const GAMES=[
   notes:['One-input core loop: hold to charge the cast, release to throw.','Collection (Fishdex) and shop upgrades give a quick sense of progression.','Warm sunset palette and minimal UI so the world stays in focus.']},
  {src:'games/Tidewhistle.html',name:'Tidewhistle',kind:'3D island adventure · quests',
   desc:'A tap-to-explore 3D island prototype with a quest checklist, collectibles and fishing, built from my play notes on a fishing adventure game\'s mechanics (original art and names).',
-  notes:['A short quest checklist unlocks step by step and ticks off automatically.','Species cards and a clear action button keep the next goal obvious.','Designed from analysing mechanics and structure of an existing game, then re-creating it as an original prototype.']},
- {id:'smash',fn:smash,name:'Smash Tower',kind:'Physics puzzle · inspired by my Angry Smash work',cta:'▶ PLAY FULL GAME',
-  desc:'Drag, release, and chain TNT through a tower of glass and wood. The structure collapses under gravity, so every shot can change the whole board.',
-  notes:['One verb only: slingshot. No tutorial text, just an animated aim hint that vanishes on first touch.','TNT sits at the structural centre so one good shot clears most of the tower: big payoff, but only if you aim well.','3 shots for 3 monsters: wasteful shots lose, so the level is winnable but demands a plan.','Blast radius, ball speed loss through glass and wood HP are the tuning knobs.'],
-  flow:[['0–3s','Animated aim hint & TNT in view'],['3–10s','First shot: obvious cause and effect'],['10–25s','Collapse and chain reaction'],['End','Win or near-fail → CTA']]},
- {id:'brick',fn:brick,name:'Brick Rush',kind:'Arcade · inspired by my Brick Smash work',cta:'▶ INSTALL NOW',
-  desc:'Classic brick-breaker with a twist: bomb bricks blow up their neighbours. Slide to move, tap to launch.',
-  notes:['Two-hit bricks at the top add resistance, so the player feels progress rather than a one-shot sweep.','Bomb bricks are placed in the middle rows, where one lucky hit clears a pocket and creates a "wow" moment.','Paddle angle control gives skill expression, so near-fails feel like the player\'s fault, not the game\'s.','Ball speed, paddle width and lives (3) are the main difficulty dials.'],
-  flow:[['0–3s','Ball on paddle, bright colours'],['3–10s','First bricks break, bomb in sight'],['10–25s','Chain explosion pocket'],['End','Clear or lose → CTA']]},
- {id:'pop',fn:pop,name:'Pop Rush',kind:'Tap puzzle · inspired by my Pop Fest work',cta:'▶ PLAY FULL GAME',
-  desc:'Tap groups of matching tiles to pop them. The board collapses, and you only have 6 moves to hit the goal.',
-  notes:['Only 3 colours so big groups appear naturally and the first tap is always satisfying.','Goal of 30 tiles in 6 moves means about 5 tiles per move: the player must look for the biggest groups, not tap randomly.','A pulsing hint highlights the best group after 3s of idle, to rescue stuck players without any text.','Board is randomised per play; for a shipped ad I would hand-craft seeds to guarantee a fair, exciting first move.'],
-  flow:[['0–3s','Board drops in, tap prompt'],['3–10s','First big pop and collapse'],['10–25s','Plan moves toward goal'],['End','Goal or out of moves → CTA']]}
+  notes:['A short quest checklist unlocks step by step and ticks off automatically.','Species cards and a clear action button keep the next goal obvious.','Designed from analysing mechanics and structure of an existing game, then re-creating it as an original prototype.']}
 ];
 let idx=0,game=null;
 const S={end(win,o){document.getElementById('eStars').textContent=win?'★'.repeat(o.stars||1)+'☆'.repeat(3-(o.stars||1)):'';
@@ -198,7 +186,7 @@ function start(i){idx=i;endEl.classList.remove('show');const g=GAMES[i];
   <h4>Design notes</h4><ul>${g.notes.map(n=>`<li>${n}</li>`).join('')}</ul>
   ${g.flow?`<h4>Ad flow</h4><div class="flow">${g.flow.map(f=>`<div><b>${f[0]}</b>${f[1]}</div>`).join('')}</div>`:`<a class="btn s open" target="_blank" rel="noopener" href="${g.src}">⛶ Open full screen</a>`}
   <p class="note">${g.src?'Playable prototype built by me. Play it in the phone frame or open it full screen.':'Quick ad concept built for this portfolio. It mimics mechanics I work on and is not shipped game content.'}</p>`}
-const GRP={0:'Start here',3:'More prototypes',6:'Ad concepts'};
+const GRP={0:'Start here',3:'More prototypes'};
 document.getElementById('tabs').innerHTML=GAMES.map((g,i)=>(GRP[i]?'<span class="grp"'+(i===0?' style="margin-left:0"':'')+'>'+GRP[i]+'</span>':'')+`<button class="tab" data-i="${i}">${g.name}</button>`).join('');
 /* bring the phone into view so the Play button is never below the fold */
 function phoneIntoView(){const p=document.querySelector('.phone');if(p)p.scrollIntoView({block:'center'})}
