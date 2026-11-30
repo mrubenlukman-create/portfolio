@@ -103,7 +103,7 @@ h2{font-size:clamp(34px,5.4vw,64px);margin:0 0 14px;letter-spacing:-.03em;line-h
 .stat b{display:block;font-size:clamp(38px,4.6vw,58px);font-weight:500;letter-spacing:-.03em;line-height:1.05;color:var(--ink)}
 .stat span{font-size:14px;color:var(--mut)}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
-.tile{display:flex;flex-direction:column;justify-content:space-between;min-height:210px;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:.3s;box-shadow:var(--sh)}
+.tile{display:flex;flex-direction:column;justify-content:flex-start;gap:6px;min-height:210px;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:.3s;box-shadow:var(--sh)}
 .tile:hover{transform:translateY(-6px);border-color:var(--btn)}
 .tile .em{font-size:30px}
 .tile h3{margin:16px 0 4px;font-size:22px;font-weight:500;letter-spacing:-.02em}
@@ -290,10 +290,10 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
 .case-tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
 .case-tool img{width:100%;height:auto;border-radius:16px;display:block}
 .case-stats{margin-top:6px}
-.case-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:760px}
+.case-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:760px}
 .case-shots img{width:100%;height:auto;border-radius:18px;box-shadow:var(--sh);display:block}
 @media(max-width:900px){.case-facts,.case-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.case-tool{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.case-facts,.case-steps{grid-template-columns:minmax(0,1fr)}.case-shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.case-facts,.case-steps{grid-template-columns:minmax(0,1fr)}.case-shots{gap:8px}.eb-x{display:none}.stores{width:100%}.stores .btn{flex:1;text-align:center}}
 .stores{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}.ghead .stores .btn{margin-left:0}
 .qlink{display:inline-block;margin-top:12px;font:13px/1 var(--pix);letter-spacing:.06em;text-transform:uppercase;color:var(--btn);text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:3px}.qlink:hover{color:var(--btn-d)}
 .who{display:flex;flex-direction:column;align-items:center;gap:4px;margin-bottom:34px;text-align:center}
@@ -330,7 +330,7 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
 .center .sec-title{text-align:center}
 @media(max-width:900px){.tools.help{grid-template-columns:minmax(0,1fr)}}
 .foot small{display:block;text-align:center;margin-top:34px;color:rgba(255,255,255,.75);font-size:13px}
-@media(max-width:900px){.phead{padding:104px 0 40px}#v-play .phead{padding:90px 0 26px}.foot{margin-bottom:96px}.foot-in{flex-direction:column;align-items:flex-start}}
+@media(max-width:900px){.phead{padding:104px 0 40px}#v-play .phead{padding:90px 0 26px}.foot{margin-bottom:96px}.foot-in{flex-direction:column;align-items:center;text-align:center}.foot-links{justify-content:center}}
 </style>
 </head>
 <body>
@@ -352,7 +352,7 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
 <section class="view" id="v-home">
   <div class="hero" id="hero">
     <div class="hero-copy">
-      <span class="eyebrow">AI artist · level designer · 400+ levels shipped</span>
+      <span class="eyebrow">AI artist · level designer<span class="eb-x"> · 400+ levels shipped</span></span>
       <h1>Games that feel <em>good,</em><br>levels that <em>teach.</em></h1>
       <p>I'm Ruben, a level designer at Tripledot Studios. I tune physics-puzzle levels for live games like Angry Smash and Brick Smash, build the tools that speed up level work, and prototype ideas fast with AI.</p>
       <a class="btn p" href="#/games">See my games</a> <a class="btn s" href="#/play">Play prototypes</a> <a class="btn s cv-hero" target="_blank" rel="noopener" href="assets/CV-Muhammad-Ruben-Lukman-2026.pdf">View CV</a>
