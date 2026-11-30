@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#fff0e0">
+<title>Seed Sort – Cozy Garden</title>
+<style>
+  :root{
+    --bg1:#fff4e3; --bg2:#ffe3ee; --ink:#5a4636; --soft:#8a7160;
+    --pot:#e8a77c; --potdark:#c98258; --glass:rgba(255,255,255,.55);
+    --accent:#7fcf9a; --accent-d:#4fae74;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  html,body{margin:0;height:100%;overflow:hidden;touch-action:manipulation}
+  body{
+    font-family:ui-rounded,"Nunito","Segoe UI",system-ui,sans-serif;color:var(--ink);
+    background:linear-gradient(170deg,var(--bg1),var(--bg2));
+  }
+  #app{max-width:480px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);position:relative}
+  header{display:flex;align-items:center;justify-content:space-between;padding:14px 0 6px}
+  .title{font-weight:800;font-size:22px;letter-spacing:.2px}
+  .title small{display:block;font-size:12px;font-weight:700;color:var(--soft);letter-spacing:.6px;text-transform:uppercase}
+  .chips{display:flex;gap:8px}
+  .chip{border:0;background:var(--glass);border-radius:999px;padding:8px 14px;font:inherit;font-weight:800;font-size:15px;color:var(--ink);box-shadow:0 2px 0 rgba(0,0,0,.06);cursor:pointer;transition:transform .12s}
+  .chip:active{transform:scale(.93)}
+  #stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:0}
+  #board{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 12px;padding-top:34px}
+  .pot{
+    --w:54px;position:relative;width:var(--w);height:196px;display:flex;flex-direction:column-reverse;justify-content:flex-start;align-items:center;
+    padding:6px 0 8px;border:3px solid var(--pot);border-top:0;border-radius:0 0 22px 22px;
+    background:linear-gradient(90deg,rgba(255,255,255,.65),rgba(255,255,255,.3) 60%,rgba(255,255,255,.5));
+    box-shadow:inset 0 -6px 0 rgba(201,130,88,.18),0 5px 0 var(--potdark);cursor:pointer;
+    transition:transform .22s cubic-bezier(.3,1.6,.5,1),box-shadow .2s;
+  }
+  .pot::before{content:"";position:absolute;left:-8px;right:-8px;top:-8px;height:14px;border-radius:9px;background:var(--pot);box-shadow:0 3px 0 var(--potdark)}
+  .pot.sel{transform:translateY(-20px) scale(1.04);box-shadow:inset 0 -6px 0 rgba(201,130,88,.18),0 12px 0 rgba(201,130,88,.45),0 22px 22px rgba(120,80,40,.18)}
+  .pot.hint-to{box-shadow:inset 0 -6px 0 rgba(201,130,88,.18),0 0 0 4px rgba(127,207,154,.85),0 5px 0 var(--potdark)}
+  .pot.done{border-color:#7fcf9a;box-shadow:inset 0 -6px 0 rgba(79,174,116,.2),0 5px 0 #4fae74,0 0 24px rgba(127,207,154,.55);cursor:default}
+  .pot.done::before{background:#7fcf9a;box-shadow:0 3px 0 #4fae74}
+  .pot.shake{animation:shake .32s}
+  @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+  .seed{
+    --c:#ccc;position:relative;width:40px;height:40px;margin:2px 0;border-radius:50% 50% 46% 46%;flex:none;
+    background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.85) 0 9%,transparent 10%),var(--c);
+    box-shadow:inset 0 -5px 0 rgba(0,0,0,.13),0 2px 0 rgba(0,0,0,.06);
+  }
+  .seed::before{content:"";position:absolute;left:11px;top:19px;width:5px;height:6px;border-radius:50%;background:#4a3b3b;box-shadow:13px 0 0 #4a3b3b}
+  .seed::after{content:"";position:absolute;left:17px;top:27px;width:7px;height:4px;border-bottom:2px solid #4a3b3b;border-radius:0 0 8px 8px}
+  .seed.mystery::before{left:0;top:0;width:100%;height:100%;border-radius:0;background:none;box-shadow:none;display:flex;align-items:center;justify-content:center;content:"?";font-weight:800;font-size:20px;color:#a89888;padding-top:2px}
+  .seed.mystery::after{display:none}
+  .finger{position:fixed;left:0;top:0;font-size:40px;line-height:1;z-index:70;pointer-events:none;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
+  .adbar{height:10px;border-radius:9px;background:#eadccb;overflow:hidden;margin:16px 0 4px}
+  .adbar i{display:block;height:100%;width:0;background:var(--accent)}
+  .seed.land{animation:land .34s cubic-bezier(.3,1.5,.5,1)}
+  @keyframes land{0%{transform:scale(1.25,.7)}60%{transform:scale(.92,1.12)}100%{transform:scale(1)}}
+  .seed.fly{position:fixed;margin:0;z-index:50;pointer-events:none}
+  .flower{position:absolute;left:50%;top:-58px;width:46px;height:61px;transform:translateX(-50%);transform-origin:50% 100%;pointer-events:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.08))}
+  .flower svg,.bloomrow svg,.meadow svg,.spark svg,.chip svg{display:block;width:100%;height:auto;overflow:visible}
+  .chip svg{width:16px}
+  #chipIcon{display:inline-block;width:16px;margin-right:6px;vertical-align:-2px}
+  .bloomrow span{width:38px}
+  .meadow span{display:flex;justify-content:center}
+  .meadow svg{max-width:30px}
+  .spark svg{width:22px}
+  .flower.pop{animation:bloom .7s cubic-bezier(.2,1.7,.4,1) both}
+  @keyframes bloom{0%{transform:translateX(-50%) scale(0) rotate(-40deg)}100%{transform:translateX(-50%) scale(1) rotate(0)}}
+  footer{display:flex;justify-content:center;gap:12px;padding:10px 0 16px}
+  .btn{
+    border:0;border-radius:18px;padding:12px 16px;font:inherit;font-weight:800;font-size:15px;color:var(--ink);background:#fff;
+    box-shadow:0 4px 0 rgba(0,0,0,.09);cursor:pointer;transition:transform .1s,box-shadow .1s;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:74px
+  }
+  .btn span{font-size:20px;line-height:1}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.09)}
+  .btn:disabled{opacity:.4}
+  #tip{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-weight:700;color:var(--soft);font-size:14px;transition:opacity .4s;pointer-events:none}
+  #sparkle-layer{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+  .spark{position:absolute;font-size:18px;will-change:transform,opacity}
+  /* overlays */
+  .overlay{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(90,70,54,.35);backdrop-filter:blur(3px);padding:20px}
+  .overlay.show{display:flex}
+  .card{background:#fffaf2;border-radius:28px;padding:26px 22px;text-align:center;width:100%;max-width:380px;box-shadow:0 10px 0 rgba(0,0,0,.08),0 24px 50px rgba(0,0,0,.2);animation:cardin .5s cubic-bezier(.2,1.5,.4,1)}
+  @keyframes cardin{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+  .card h2{margin:0 0 4px;font-size:28px}
+  .card p{margin:4px 0 14px;color:var(--soft);font-weight:700}
+  .bloomrow{display:flex;justify-content:center;gap:6px;font-size:34px;margin:10px 0 16px;flex-wrap:wrap}
+  .bloomrow span{animation:bloom2 .6s cubic-bezier(.2,1.7,.4,1) both}
+  @keyframes bloom2{from{transform:scale(0) rotate(-30deg)}to{transform:scale(1) rotate(0)}}
+  .primary{border:0;border-radius:20px;padding:14px 30px;font:inherit;font-weight:800;font-size:18px;color:#fff;background:var(--accent);box-shadow:0 5px 0 var(--accent-d);cursor:pointer}
+  .primary:active{transform:translateY(4px);box-shadow:0 1px 0 var(--accent-d)}
+  .secondary{border:0;background:none;font:inherit;font-weight:800;color:var(--soft);margin-top:12px;cursor:pointer;padding:8px}
+  /* garden */
+  #garden .card{max-height:90dvh;overflow:auto}
+  .meadow{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;font-size:24px;line-height:1.25;background:linear-gradient(#e9f7e0,#cdeebf);border-radius:18px;padding:12px 8px;min-height:120px;margin:10px 0}
+  .meadow.empty{display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--soft);font-weight:700}
+  .decor{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+  .decor div{background:#fff;border-radius:16px;padding:8px 2px;font-size:28px;box-shadow:0 3px 0 rgba(0,0,0,.07)}
+  .decor div small{display:block;font-size:11px;font-weight:800;color:var(--soft)}
+  .decor div.locked{filter:grayscale(1);opacity:.45}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="title"><small>Seed Sort</small><span id="lvl">Level 1</span></div>
+    <div class="chips">
+      <button class="chip" id="gardenBtn" aria-label="Open garden"><span id="chipIcon"></span><span id="bloomTotal">0</span></button>
+      <button class="chip" id="soundBtn" aria-label="Toggle sound">🔊</button>
+    </div>
+  </header>
+  <div id="stage">
+    <div id="board"></div>
+    <div id="tip"></div>
+  </div>
+  <footer>
+    <button class="btn" id="undo"><span>↩️</span>Undo</button>
+    <button class="btn" id="hint"><span>💡</span>Hint</button>
+    <button class="btn" id="addpot"><span>🪴</span>+ Pot</button>
+    <button class="btn" id="restart"><span>🔄</span>Reset</button>
+  </footer>
+</div>
+
+<div id="sparkle-layer"></div>
+
+<div class="overlay" id="win">
+  <div class="card">
+    <h2>Beautiful! 🌈</h2>
+    <p id="winMsg">Your garden is growing</p>
+    <div class="bloomrow" id="winBlooms"></div>
+    <button class="primary" id="next">Next level</button>
+    <br><button class="secondary" id="toGarden">Visit garden</button>
+  </div>
+</div>
+
+<div class="overlay" id="ad">
+  <div class="card">
+    <div id="adAsk">
+      <h2>Need more room? 🪴</h2>
+      <p>Watch a short video to get one more empty pot.</p>
+      <button class="primary" id="adYes">▶ Watch</button><br>
+      <button class="secondary" id="adNo">No thanks</button>
+    </div>
+    <div id="adPlay" style="display:none">
+      <h2>📺 Sponsored</h2>
+      <p>Prototype placeholder for a rewarded ad</p>
+      <div class="adbar"><i id="adBar"></i></div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="garden">
+  <div class="card">
+    <h2>Your Garden</h2>
+    <p id="gardenMsg"></p>
+    <div class="meadow" id="meadow"></div>
+    <div class="decor" id="decor"></div>
+    <button class="primary" id="closeGarden">Keep sorting</button>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------- config ---------- */
+const CAP = 4;
+const COLORS  = ['#ff7b7b','#ffd75e','#7ed97e','#6bb8ff','#b58cff','#ff9bd2','#ffab5e','#3fcfc0'];
+/* Hand-drawn flowers (inline SVG, one per seed colour) */
+const STEM = '<path d="M24 36 Q21 50 24 63" stroke="#5aa86a" stroke-width="3.6" fill="none" stroke-linecap="round"/>'
+  + '<path d="M23 54 Q11 54 8 44 Q20 43 23 54Z" fill="#7ed97e"/><path d="M24 47 Q36 47 40 37 Q27 36 24 47Z" fill="#62c07a"/>';
+const ring = (n, dist, rx, ry, fill, rot = 0) => Array.from({length:n}, (_, k) =>
+  `<ellipse cx="24" cy="${22 - dist}" rx="${rx}" ry="${ry}" fill="${fill}" transform="rotate(${rot + k*360/n} 24 22)"/>`).join('');
+const svgFlower = inner => `<svg viewBox="0 0 48 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${STEM}${inner}</svg>`;
+const heartLeaf = rot => `<path d="M24 22 C13 13 20 3 24 10 C28 3 35 13 24 22Z" fill="#7ed97e" stroke="#46a468" stroke-width="1.4" stroke-linejoin="round" transform="rotate(${rot} 24 22)"/>`;
+const FLOWERS = [
+  // 0 coral → rose
+  svgFlower('<circle cx="24" cy="22" r="14" fill="#e5606d"/><circle cx="24" cy="22" r="10.5" fill="#ff7b7b"/>'
+    + '<path d="M18 22 a6 6 0 1 1 6 6" stroke="#d94f5e" stroke-width="2" fill="none" stroke-linecap="round"/>'
+    + '<path d="M21.5 22 a2.5 2.5 0 1 1 2.5 2.5" stroke="#d94f5e" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
+    + '<path d="M14 18 Q18 11 25 10" stroke="#ffb3b3" stroke-width="2" fill="none" stroke-linecap="round"/>'),
+  // 1 yellow → sunflower
+  svgFlower(ring(12, 12, 3.4, 8, '#ffc93c') + ring(12, 11, 3, 7, '#ffe27a', 15)
+    + '<circle cx="24" cy="22" r="8" fill="#7a4a2d"/><circle cx="24" cy="22" r="5.6" fill="#98603a"/>'
+    + '<circle cx="22" cy="20" r="1" fill="#5c351f"/><circle cx="26.5" cy="21" r="1" fill="#5c351f"/><circle cx="23.5" cy="25" r="1" fill="#5c351f"/>'),
+  // 2 green → four-leaf clover
+  svgFlower(heartLeaf(0) + heartLeaf(90) + heartLeaf(180) + heartLeaf(270) + '<circle cx="24" cy="22" r="2.4" fill="#46a468"/>'),
+  // 3 blue → hyacinth
+  svgFlower([[24,30],[19,24],[29,24],[15,18],[33,18],[24,17],[19,12],[29,12],[24,7]].map(([x,y]) =>
+    `<circle cx="${x}" cy="${y}" r="5.2" fill="#6bb8ff" stroke="#4d97e0" stroke-width="1"/><circle cx="${x-1.4}" cy="${y-1.6}" r="1.2" fill="#d3eaff"/>`).join('')),
+  // 4 purple → tulip
+  svgFlower('<path d="M13 22 Q10 8 19 6 Q24 14 22 32 Q14 32 13 22Z" fill="#9a6cf0"/><path d="M35 22 Q38 8 29 6 Q24 14 26 32 Q34 32 35 22Z" fill="#9a6cf0"/>'
+    + '<path d="M24 5 Q34 10 33 24 Q32 34 24 35 Q16 34 15 24 Q14 10 24 5Z" fill="#b58cff"/><path d="M19 14 Q20 9 24 8" stroke="#dcc8ff" stroke-width="2" fill="none" stroke-linecap="round"/>'),
+  // 5 pink → cherry blossom
+  svgFlower(ring(5, 9, 7, 9.5, '#ff9bd2') + ring(5, 13, 2.2, 3.2, '#ffd3ec') + '<circle cx="24" cy="22" r="4.6" fill="#ffd75e"/>' + ring(5, 7, .9, .9, '#e0709f', 36)),
+  // 6 orange → hibiscus
+  svgFlower(ring(5, 10, 8.5, 11, '#ffab5e') + ring(5, 9, 4, 6, '#ff8a3d') + '<circle cx="24" cy="22" r="4" fill="#c8442f"/>'
+    + '<path d="M24 22 L30 12" stroke="#c8442f" stroke-width="1.8" stroke-linecap="round"/><circle cx="30" cy="12" r="2.2" fill="#ffd75e"/>'),
+  // 7 teal → cosmos
+  svgFlower(ring(8, 10, 4.3, 9.5, '#3fcfc0') + ring(8, 10, 2, 6, '#9aeee4', 22.5) + '<circle cx="24" cy="22" r="4.6" fill="#ffd75e"/><circle cx="24" cy="22" r="2" fill="#f2a93b"/>'),
+];
+const DECOR = [
+  {e:'🐝', need:8,  n:'Bee'},
+  {e:'🦋', need:20, n:'Butterfly'},
+  {e:'🏮', need:40, n:'Lantern'},
+  {e:'🪑', need:65, n:'Bench'},
+  {e:'🐇', need:90, n:'Bunny'},
+  {e:'⛲', need:120,n:'Fountain'},
+  {e:'🏡', need:160,n:'Cottage'},
+  {e:'🌈', need:200,n:'Rainbow'},
+];
+const SAVE_KEY = 'seedsort.v1';
+
+/* ---------- state ---------- */
+let S = { level:1, blooms:Array(8).fill(0), sound:true };
+try { Object.assign(S, JSON.parse(localStorage.getItem(SAVE_KEY) || '{}')); } catch(e){}
+const save = () => { try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(e){} };
+
+let pots = [], startPots = [], hist = [], sel = null, busy = false, extras = 0, combo = 0, plan = { keys:[], moves:[] };
+let mystery = new Set(), startMystery = new Set();   // pots whose buried seeds are hidden until exposed
+const snap = () => ({ p: clone(pots), m: new Set(mystery) });
+
+const $ = id => document.getElementById(id);
+const board = $('board');
+
+/* ---------- audio ---------- */
+let ac = null;
+function audio(){
+  if(!S.sound) return null;
+  try{
+    if(!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+    if(ac.state === 'suspended') ac.resume();
+  }catch(e){ return null; }
+  return ac;
+}
+const PENTA = [0,2,4,7,9,12,14,16,19,21];
+function tone(step, delay=0, dur=.28, vol=.16, type='sine'){
+  const a = audio(); if(!a) return;
+  const t = a.currentTime + delay;
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.value = 523.25 * Math.pow(2, PENTA[Math.min(step, PENTA.length-1)] / 12);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + .015);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .05);
+}
+const buzz = ms => { try{ if(S.sound && navigator.vibrate) navigator.vibrate(ms); }catch(e){} };
+
+/* ---------- puzzle logic ---------- */
+const top = p => p[p.length-1];
+const isDone = p => p.length === CAP && p.every(c => c === p[0]);
+function groupCount(p){
+  let n = 0; for(let i=p.length-1;i>=0 && p[i]===p[p.length-1];i--) n++; return n;
+}
+function canMoveIn(ps, f, t){
+  if(f === t) return false;
+  const a = ps[f], b = ps[t];
+  if(!a.length || isDone(a)) return false;
+  if(b.length >= CAP) return false;
+  return b.length === 0 || top(b) === top(a);
+}
+function applyMove(ps, f, t){
+  const n = Math.min(groupCount(ps[f]), CAP - ps[t].length);
+  for(let i=0;i<n;i++) ps[t].push(ps[f].pop());
+  return n;
+}
+const solved = ps => ps.every(p => p.length === 0 || isDone(p));
+const clone = ps => ps.map(p => p.slice());
+
+/* Best-first solver (guarantees winnable levels, and powers the hint button) */
+function heuristic(s){
+  let h = 0;
+  for(const p of s){
+    if(!p.length || isDone(p)) continue;
+    let runs = 1; for(let i=1;i<p.length;i++) if(p[i] !== p[i-1]) runs++;
+    h += (runs - 1) * 2 + 1;
+  }
+  return h;
+}
+function solve(ps, cap = 40000){
+  const key = s => s.map(p => p.join('')).sort().join('|');
+  const heap = [];
+  const push = n => { heap.push(n); let i = heap.length-1;
+    while(i){ const p = (i-1)>>1; if(heap[p].f <= heap[i].f) break; [heap[p],heap[i]]=[heap[i],heap[p]]; i = p; } };
+  const pop = () => { const r = heap[0], l = heap.pop();
+    if(heap.length){ heap[0] = l; let i = 0;
+      for(;;){ let a = 2*i+1, b = a+1, m = i;
+        if(a < heap.length && heap[a].f < heap[m].f) m = a;
+        if(b < heap.length && heap[b].f < heap[m].f) m = b;
+        if(m === i) break; [heap[m],heap[i]]=[heap[i],heap[m]]; i = m; } }
+    return r; };
+  const seen = new Set([key(ps)]);
+  push({ s: ps, g: 0, f: heuristic(ps), parent: null, move: null });
+  let nodes = 0;
+  while(heap.length && nodes++ < cap){
+    const cur = pop();
+    if(solved(cur.s)){
+      const path = []; for(let n = cur; n.parent; n = n.parent) path.unshift(n.move);
+      return path;
+    }
+    const s = cur.s;
+    for(let f=0; f<s.length; f++) for(let t=0; t<s.length; t++){
+      if(!canMoveIn(s, f, t)) continue;
+      if(s[f].every(c => c === s[f][0]) && s[t].length === 0) continue;   // pointless shuffle
+      const n = clone(s); applyMove(n, f, t);
+      const k = key(n); if(seen.has(k)) continue; seen.add(k);
+      const g = cur.g + 1;
+      push({ s: n, g, f: heuristic(n) * 3 + g, parent: cur, move: [f, t] });
+    }
+  }
+  return null;
+}
+
+function colorsForLevel(l){ return Math.min(3 + Math.floor((l-1)/2), 8); }
+function generate(level){
+  const nc = colorsForLevel(level);
+  const pool = [0,1,2,3,4,5,6,7].sort(() => Math.random()-.5).slice(0, nc);
+  for(let tries=0; tries<300; tries++){
+    const seeds = [];
+    pool.forEach(c => { for(let i=0;i<CAP;i++) seeds.push(c); });
+    for(let i=seeds.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [seeds[i],seeds[j]]=[seeds[j],seeds[i]]; }
+    const ps = [];
+    for(let i=0;i<nc;i++) ps.push(seeds.slice(i*CAP,(i+1)*CAP));
+    ps.push([],[]);
+    if(ps.some(isDone)) continue;                      // don't start with a finished pot
+    if(solve(clone(ps), 20000)) return ps;             // guarantee it's winnable
+  }
+  // fallback: trivial board
+  const ps = pool.map(c => Array(CAP).fill(c)); ps.push([],[]); return ps;
+}
+
+/* ---------- rendering ---------- */
+const potEl = i => board.children[i];
+function render(just = []){
+  const n = pots.length, perRow = n > 5 ? Math.ceil(n/2) : n;
+  board.style.maxWidth = (perRow * 54 + (perRow-1) * 12 + 20) + 'px';
+  board.innerHTML = '';
+  pots.forEach((p,i) => {
+    const el = document.createElement('div');
+    el.className = 'pot' + (isDone(p) ? ' done' : '') + (sel === i ? ' sel' : '');
+    p.forEach((c, j) => {
+      const s = document.createElement('div');
+      const hidden = mystery.has(i) && j < p.length - 1 && !isDone(p);
+      s.className = 'seed' + (hidden ? ' mystery' : '');
+      s.style.setProperty('--c', hidden ? '#d9cdc0' : COLORS[c]); el.appendChild(s);
+    });
+    if(isDone(p)){
+      const f = document.createElement('div'); f.className = 'flower' + (just.includes(i) ? ' pop' : ''); f.innerHTML = FLOWERS[p[0]]; el.appendChild(f);
+    }
+    el.addEventListener('pointerdown', e => { e.preventDefault(); onPot(i); });
+    board.appendChild(el);
+  });
+  $('lvl').textContent = 'Level ' + S.level;
+  $('undo').disabled = !hist.length || busy;
+  $('addpot').disabled = extras >= 2 || busy;
+  $('addpot').innerHTML = extras ? '<span>🎬</span>Ad Pot' : '<span>🪴</span>+ Pot';
+  $('hint').disabled = busy;
+  $('bloomTotal').textContent = totalBlooms();
+  $('soundBtn').textContent = S.sound ? '🔊' : '🔇';
+}
+function setTip(t){ const el = $('tip'); el.textContent = t || ''; el.style.opacity = t ? 1 : 0; }
+
+function burst(el, emojis, count = 12){
+  const r = el.getBoundingClientRect(), layer = $('sparkle-layer');
+  const cx = r.left + r.width/2, cy = r.top + 10;
+  for(let i=0;i<count;i++){
+    const s = document.createElement('div'); s.className = 'spark';
+    s.innerHTML = emojis[i % emojis.length];
+    s.style.left = cx + 'px'; s.style.top = cy + 'px';
+    layer.appendChild(s);
+    const ang = Math.random()*Math.PI*2, d = 50 + Math.random()*70;
+    const a = s.animate([
+      { transform:'translate(-50%,-50%) scale(.3)', opacity:1 },
+      { transform:`translate(${Math.cos(ang)*d - 9}px,${Math.sin(ang)*d - 40}px) scale(1.2) rotate(${Math.random()*200-100}deg)`, opacity:1, offset:.6 },
+      { transform:`translate(${Math.cos(ang)*d*1.15 - 9}px,${Math.sin(ang)*d + 40}px) scale(.6)`, opacity:0 }
+    ], { duration: 900 + Math.random()*400, easing:'ease-out' });
+    a.onfinish = () => s.remove();
+  }
+}
+
+/* ---------- interaction ---------- */
+function clearHint(){ board.querySelectorAll('.hint-to').forEach(e => e.classList.remove('hint-to')); }
+
+function onPot(i){
+  if(busy) return;
+  audio(); clearHint(); hideFinger();
+  const p = pots[i];
+  if(sel === null){
+    if(p.length && !isDone(p)){ sel = i; tone(0, 0, .15, .1); buzz(8); render(); }
+    return;
+  }
+  if(sel === i){ sel = null; render(); return; }
+  if(canMoveIn(pots, sel, i)){ move(sel, i); return; }
+  // invalid: shake, then switch selection if possible
+  const old = sel; sel = (p.length && !isDone(p)) ? i : null;
+  render();
+  const el = potEl(i); el.classList.add('shake');
+  tone(0, 0, .18, .08, 'triangle'); buzz(20);
+}
+
+async function move(f, t){
+  busy = true; setTip('');
+  hist.push(snap());
+  const n = Math.min(groupCount(pots[f]), CAP - pots[t].length);
+  const srcSeeds = [...potEl(f).querySelectorAll('.seed')].slice(-n);
+  const fromRects = srcSeeds.map(e => e.getBoundingClientRect());
+  const colorIdx = top(pots[f]), base = pots[t].length;
+  const wasDone = isDone(pots[t]);
+
+  applyMove(pots, f, t);
+  mystery.delete(t);                                  // pouring onto a mystery pot lifts the fog
+  sel = null;
+  render();
+
+  const tEl = potEl(t);
+  const newSeeds = [...tEl.querySelectorAll('.seed')].slice(base, base + n);
+  newSeeds.forEach(e => e.style.visibility = 'hidden');
+  const toRects = newSeeds.map(e => e.getBoundingClientRect());
+  const layer = document.body;
+  const flights = fromRects.map((fr, k) => {
+    const c = document.createElement('div');
+    c.className = 'seed fly'; c.style.setProperty('--c', COLORS[colorIdx]);
+    c.style.left = fr.left + 'px'; c.style.top = fr.top + 'px'; c.style.width = fr.width + 'px'; c.style.height = fr.height + 'px';
+    layer.appendChild(c);
+    const dx = toRects[k].left - fr.left, dy = toRects[k].top - fr.top;
+    const anim = c.animate([
+      { transform:'translate(0,0) scale(1)' },
+      { transform:`translate(${dx*.5}px,${dy*.5 - 70}px) scale(1.18,.92)`, offset:.5 },
+      { transform:`translate(${dx}px,${dy}px) scale(1)` }
+    ], { duration: 340, delay: k * 85, easing:'ease-in-out', fill:'both' });
+    return anim.finished.then(() => {
+      c.remove(); newSeeds[k].style.visibility = ''; newSeeds[k].classList.add('land');
+      tone(combo + k, 0, .26, .15); buzz(10);
+    });
+  });
+  await Promise.all(flights);
+  combo = Math.min(combo + 1, 4);
+  clearTimeout(move._ct); move._ct = setTimeout(() => combo = 0, 2500);
+
+  if(isDone(pots[t]) && !wasDone){
+    render([t]);
+    const el = potEl(t);
+    burst(el, ['✨', FLOWERS[colorIdx], '💖', '✨']);
+    [0,2,4,7].forEach((s,i) => tone(s + 2, i*.07, .5, .13, 'triangle'));
+    buzz(35);
+  }
+  busy = false;
+  render(isDone(pots[t]) && !wasDone ? [] : []);   // refresh button states
+
+  if(solved(pots)) setTimeout(win, 900);
+}
+
+function totalBlooms(){ return S.blooms.reduce((a,b) => a+b, 0); }
+
+function win(){
+  busy = true;
+  const got = pots.filter(isDone).map(p => p[0]);
+  got.forEach(c => S.blooms[c]++);
+  save();
+  $('bloomTotal').textContent = totalBlooms();
+  const row = $('winBlooms'); row.innerHTML = '';
+  got.forEach((c,i) => { const s = document.createElement('span'); s.innerHTML = FLOWERS[c]; s.style.animationDelay = (i*110)+'ms'; row.appendChild(s); });
+  $('winMsg').textContent = `+${got.length} blooms · ${totalBlooms()} in your garden`;
+  $('win').classList.add('show');
+  [0,2,4,7,9,12].forEach((s,i) => tone(s, i*.1, .6, .13, 'triangle'));
+  buzz(60);
+  const cardEl = document.querySelector('#win .card');
+  burst(cardEl, [FLOWERS[5], '✨', FLOWERS[1], '💖', FLOWERS[3], '✨', FLOWERS[0]], 22);
+}
+
+function startLevel(){
+  pots = generate(S.level); startPots = clone(pots);
+  mystery = new Set();
+  if(S.level >= 6){                                   // "mystery" pots appear from level 6
+    const idx = pots.map((p,i) => p.length ? i : -1).filter(i => i >= 0).sort(() => Math.random()-.5);
+    idx.slice(0, Math.min(3, 1 + Math.floor((S.level-6)/3))).forEach(i => mystery.add(i));
+  }
+  startMystery = new Set(mystery);
+  hist = []; sel = null; busy = false; extras = 0; combo = 0;
+  render();
+  setTip(S.level === 1 ? 'Tap a pot, then tap another to pour. Fill a pot with one colour to bloom it!' : S.level === 6 ? 'Grey “?” seeds are hidden until they reach the top 🌫️' : '');
+  setTimeout(() => { if(!hist.length && S.level > 1) setTip(''); }, 7000);
+  clearTimeout(fingerTimer); if(finger){ finger.remove(); finger = null; }
+  if(S.level <= 2) fingerTimer = setTimeout(showFinger, 900);
+}
+
+/* ---------- tutorial finger ---------- */
+let finger = null, fingerTimer = null;
+function hideFinger(){
+  if(finger){ finger.remove(); finger = null; }
+  clearTimeout(fingerTimer);
+  if(S.level <= 2) fingerTimer = setTimeout(showFinger, 6000);   // reappears if the player stalls
+}
+function showFinger(){
+  if(busy || sel !== null || document.querySelector('.overlay.show')){ fingerTimer = setTimeout(showFinger, 3000); return; }
+  const h = nextHint(); if(!h) return;
+  if(finger) finger.remove();
+  const a = potEl(h[0]).getBoundingClientRect(), b = potEl(h[1]).getBoundingClientRect();
+  finger = document.createElement('div'); finger.className = 'finger'; finger.textContent = '👆'; document.body.appendChild(finger);
+  const pt = r => [r.left + r.width/2 - 14, r.top + r.height*.5];
+  const [ax,ay] = pt(a), [bx,by] = pt(b);
+  const tf = (x,y,s) => `translate(${x}px,${y}px) scale(${s})`;
+  finger.animate([
+    { transform: tf(ax, ay+30, 1), opacity:0, offset:0 },
+    { transform: tf(ax, ay, 1),    opacity:1, offset:.12 },
+    { transform: tf(ax, ay, .78),  opacity:1, offset:.22 },
+    { transform: tf(ax, ay, 1),    opacity:1, offset:.3 },
+    { transform: tf(bx, by, 1),    opacity:1, offset:.55 },
+    { transform: tf(bx, by, .78),  opacity:1, offset:.65 },
+    { transform: tf(bx, by, 1),    opacity:1, offset:.75 },
+    { transform: tf(bx, by+30, 1), opacity:0, offset:1 }
+  ], { duration: 2600, iterations: Infinity });
+}
+
+/* ---------- garden ---------- */
+function openGarden(){
+  const total = totalBlooms();
+  const m = $('meadow'); m.innerHTML = '';
+  if(!total){ m.className = 'meadow empty'; m.textContent = 'Finish a level to plant your first flower 🌱'; }
+  else{
+    m.className = 'meadow';
+    const all = [];
+    S.blooms.forEach((n,c) => { for(let i=0;i<n;i++) all.push(FLOWERS[c]); });
+    all.sort(() => .5 - Math.random());
+    m.textContent = ''; all.slice(0, 96).forEach(e => { const s = document.createElement('span'); s.innerHTML = e; m.appendChild(s); });
+  }
+  const d = $('decor'); d.innerHTML = '';
+  DECOR.forEach(x => {
+    const el = document.createElement('div'); el.className = total >= x.need ? '' : 'locked';
+    el.innerHTML = `${x.e}<small>${total >= x.need ? x.n : '🔒 ' + x.need}</small>`; d.appendChild(el);
+  });
+  const next = DECOR.find(x => total < x.need);
+  $('gardenMsg').textContent = next ? `${next.need - total} more blooms to welcome a ${next.n.toLowerCase()} ${next.e}` : 'Your garden is complete 🌈';
+  $('garden').classList.add('show');
+}
+
+/* ---------- buttons ---------- */
+$('undo').onclick = () => { if(busy || !hist.length) return; audio(); const h = hist.pop(); pots = h.p; mystery = h.m; sel = null; clearHint(); render(); tone(2, 0, .15, .1); };
+$('restart').onclick = () => { if(busy) return; audio(); pots = clone(startPots); mystery = new Set(startMystery); hist = []; sel = null; extras = 0; render(); };
+
+function addPot(){ extras++; hist.push(snap()); pots.push([]); render(); tone(4, 0, .3, .12); }
+$('addpot').onclick = () => {
+  if(busy || extras >= 2) return; audio();
+  if(extras === 0) addPot(); else showAd();            // first pot free, the next one is rewarded-ad gated
+};
+
+/* Mock rewarded ad (prototype of the hybrid-casual monetisation hook) */
+function showAd(){
+  const o = $('ad'); o.classList.add('show');
+  $('adAsk').style.display = ''; $('adPlay').style.display = 'none';
+}
+$('adNo').onclick = () => $('ad').classList.remove('show');
+$('adYes').onclick = () => {
+  $('adAsk').style.display = 'none'; $('adPlay').style.display = '';
+  const bar = $('adBar'); bar.style.transition = 'none'; bar.style.width = '0';
+  requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.transition = 'width 2.5s linear'; bar.style.width = '100%'; }));
+  setTimeout(() => { $('ad').classList.remove('show'); addPot(); }, 2600);
+};
+
+function okey(ps){ return ps.map(p => p.join('')).join('|'); }
+function nextHint(){
+  let idx = plan.keys.indexOf(okey(pots));
+  if(idx < 0){                                   // player went off-plan: re-solve from here
+    const path = solve(clone(pots), 40000);
+    if(!path || !path.length) return null;
+    const s = clone(pots); plan = { keys:[okey(s)], moves:path };
+    path.forEach(([a,b]) => { applyMove(s, a, b); plan.keys.push(okey(s)); });
+    idx = 0;
+  }
+  return plan.moves[idx] || null;
+}
+$('hint').onclick = () => {
+  if(busy) return; audio(); sel = null; render(); clearHint(); hideFinger();
+  const h = nextHint();
+  if(!h){ setTip('Try undo or reset — this one needs a fresh start'); setTimeout(() => setTip(''), 2500); return; }
+  sel = h[0]; render(); potEl(h[1]).classList.add('hint-to'); tone(5, 0, .2, .1);
+};
+$('soundBtn').onclick = () => { S.sound = !S.sound; save(); render(); audio(); tone(2, 0, .15, .1); };
+$('next').onclick = () => { $('win').classList.remove('show'); S.level++; save(); startLevel(); };
+$('toGarden').onclick = () => { $('win').classList.remove('show'); S.level++; save(); startLevel(); openGarden(); };
+$('gardenBtn').onclick = () => { if(!busy) openGarden(); };
+$('closeGarden').onclick = () => { $('garden').classList.remove('show'); render(); };
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+$('chipIcon').innerHTML = FLOWERS[5];
+startLevel();
+})();
+</script>
+</body>
+</html>

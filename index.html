@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruben Lukman — Level Designer</title>
+<meta name="description" content="Level designer at Tripledot Studios: 400+ levels shipped in live mobile puzzle games, plus the tools and playable prototypes I build around them.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ruben Lukman — Level Designer">
+<meta property="og:description" content="400+ levels shipped at Tripledot Studios. Playable prototypes you can try in the browser, App Store games and art.">
+<meta property="og:image" content="https://mrubenlukman-create.github.io/portfolio/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://mrubenlukman-create.github.io/portfolio/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mrubenlukman-create.github.io/portfolio/assets/og.jpg">
+<meta name="theme-color" content="#2f5fe0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#0c0d12;--tx:#2b2f3a;--mut:#667085;--line:#e6e8ee;--soft:#f4f6fa;--blue:#3552ff;--sky1:#5f8fd2;--sky2:#a9c9ee;--pix:"Minecraft","Courier New",monospace;--btn:#2f5fe0;--btn-d:#1b3aa6;--yel:#ffd23c;--yel-d:#c99700;--r:24px;--sh:0 10px 40px rgba(20,30,70,.08)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+@font-face{font-family:"Minecraft";font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/Minecraft.ttf) format("truetype");ascent-override:83%;descent-override:17%;line-gap-override:0%}
+em{font-family:var(--pix);font-style:normal;font-weight:600;letter-spacing:0}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;z-index:50;top:20px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:7px 8px 7px 10px;border-radius:99px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 30px rgba(15,25,60,.16);max-width:calc(100vw - 20px)}
+.nav .logo{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--btn);color:#fff;font:600 20px/1 var(--pix);text-decoration:none;margin-right:6px;box-shadow:0 3px 0 var(--btn-d)}
+.nav a.l{padding:8px 16px;border-radius:99px;text-decoration:none;color:var(--mut);font-size:14px;font-weight:500;white-space:nowrap;transition:.2s}
+.nav a.l:hover{color:var(--ink)}
+.nav a.l.on{background:var(--soft);color:var(--ink)}
+.nav a.cta{background:var(--btn);color:#fff;padding:10px 20px;border-radius:99px;text-decoration:none;font-weight:500;font-size:14px;margin-left:8px;transition:.2s;box-shadow:0 3px 0 var(--btn-d)}
+.nav a.cta:hover{background:#4574ff;transform:translateY(-1px)}.nav a.cta:active{transform:translateY(2px);box-shadow:0 1px 0 var(--btn-d)}
+@media(max-width:760px){.nav{top:auto;bottom:14px;width:calc(100vw - 20px);justify-content:space-between;padding:6px;gap:2px}.nav .logo{display:none}.nav a.l,.nav a.cta{padding:9px 0;font-size:12.5px;flex:1;text-align:center;margin:0}}
+
+/* ---------- views ---------- */
+.view{display:none;min-height:100vh;padding:130px 0 100px}
+.view.on{display:block;animation:vin .55s ease both}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(40px,5.8vw,78px);line-height:1.02;margin:0;letter-spacing:-.035em;font-weight:500}
+h1 em,h2 em{font-size:1.06em;line-height:1;letter-spacing:0}
+h2{font-size:clamp(34px,5.4vw,64px);margin:0 0 14px;letter-spacing:-.03em;line-height:1.04;font-weight:500}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--tx);background:var(--soft);border:1px solid var(--line);padding:7px 14px;border-radius:99px;margin-bottom:18px}
+.eyebrow:before{content:"✦";color:var(--blue);font-size:11px}
+.sub{color:var(--mut);max-width:660px;margin:0 0 40px;font-size:18px}
+.btn{display:inline-block;padding:14px 26px;border-radius:99px;font-weight:500;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-size:15px;transition:.22s}
+.btn.p{background:var(--btn);color:#fff;box-shadow:0 4px 0 var(--btn-d)}.btn.p:hover{background:#4574ff;transform:translateY(-2px);box-shadow:0 6px 0 var(--btn-d)}.btn.p:active{transform:translateY(3px);box-shadow:0 1px 0 var(--btn-d)}
+.btn.s{background:#fff;border-color:var(--line);color:var(--ink);box-shadow:0 4px 0 #d6dbe8}.btn.s:hover{border-color:var(--btn);color:var(--btn);transform:translateY(-2px)}.btn.s:active{transform:translateY(3px);box-shadow:0 1px 0 #d6dbe8}
+.hero .btn.p,.skybox .btn.p{background:var(--yel);color:#1b2a6b;box-shadow:0 4px 0 var(--yel-d)}.hero .btn.p:hover,.skybox .btn.p:hover{background:#ffdf62;color:#1b2a6b;box-shadow:0 6px 0 var(--yel-d)}.hero .btn.p:active,.skybox .btn.p:active{box-shadow:0 1px 0 var(--yel-d)}
+.hero .btn.s{box-shadow:0 4px 0 rgba(20,45,140,.45)}
+.reveal{opacity:0;transform:translateY(26px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- home hero ---------- */
+#v-home{padding:0}
+.hero{position:relative;margin:12px;min-height:calc(100vh - 24px);display:flex;flex-direction:column;align-items:center;padding-top:clamp(96px,10.5vh,124px);border-radius:30px;overflow:hidden;background:linear-gradient(180deg,rgba(33,84,206,.9) 0%,rgba(33,84,206,.84) 48%,rgba(33,84,206,.4) 68%,rgba(33,84,206,0) 90%),url(assets/sky-dither.png) center bottom/cover no-repeat,#3169d4;image-rendering:pixelated;isolation:isolate}
+.cloud{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));filter:blur(8px);z-index:-1;animation:drift 38s linear infinite alternate}
+.cloud.a{width:60%;height:40%;left:-12%;bottom:-8%}.cloud.b{width:55%;height:36%;right:-10%;bottom:-6%;animation-duration:46s}.cloud.c{width:42%;height:28%;left:30%;bottom:4%;opacity:.85;animation-duration:52s}.cloud.d{width:36%;height:22%;left:4%;top:38%;opacity:.45;animation-duration:60s}
+@keyframes drift{from{transform:translateX(-4%)}to{transform:translateX(5%)}}
+.hero-copy{position:relative;text-align:center;width:min(92vw,880px);color:#fff;z-index:3;flex:none}
+.hero .eyebrow{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.4);color:#fff;backdrop-filter:blur(8px)}
+.hero .eyebrow:before{color:#fff}
+.hero h1{color:#fff;text-shadow:0 4px 40px rgba(20,70,150,.45),0 2px 6px rgba(20,70,150,.25)}
+.hero-copy p{font-size:clamp(16px,1.5vw,19px);color:#fff;margin:16px auto 22px;max-width:660px;text-shadow:0 2px 18px rgba(20,70,150,.6)}
+.hero-copy .btn.s{border-color:transparent}
+.spin{position:relative;width:100%;flex:none;margin-top:auto;height:520px;z-index:2;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.spin:active{cursor:grabbing}
+.ring{position:absolute;left:50%;bottom:0;width:0;height:0}
+.hc{position:absolute;bottom:0;left:0;padding:6px;border-radius:22px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);box-shadow:0 24px 60px rgba(25,45,100,.3);cursor:pointer;transition:box-shadow .3s;will-change:transform}
+.hc img{display:block;width:100%;aspect-ratio:540/1169;object-fit:cover;border-radius:17px;pointer-events:none}
+.hc .tag{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--btn);color:#fff;font-size:11px;font-weight:600;padding:5px 11px;border-radius:99px;white-space:nowrap;letter-spacing:.02em;box-shadow:0 3px 0 var(--btn-d)}
+.hc{transition:translate .3s cubic-bezier(.2,.7,.2,1),scale .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.hc:hover{translate:0 -16px;scale:1.05;z-index:3}
+.hc.front{box-shadow:0 30px 80px rgba(255,255,255,.6),0 24px 60px rgba(25,45,100,.3)}
+.spin-ui{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:6px;padding:5px;border-radius:99px;background:rgba(255,255,255,.88);box-shadow:0 8px 24px rgba(20,40,90,.2);font-size:13px;color:var(--mut)}
+.spin-ui span{padding:0 8px;white-space:nowrap;min-width:150px;text-align:center}
+@media(max-width:700px){.cv-hero{display:none}}
+@media(max-height:760px) and (min-width:701px){.hero-copy p{display:none}.hero{padding-top:84px}.hero-copy h1+.btn,.hero-copy h1~.btn{margin-top:22px}}
+.spin-ui button{width:34px;height:34px;border-radius:50%;border:0;background:var(--btn);color:#fff;font-size:20px;line-height:1;cursor:pointer;transition:.2s;box-shadow:0 3px 0 var(--btn-d)}
+.spin-ui button:hover{background:#4574ff}.spin-ui button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--btn-d)}
+
+/* scroll-filled statement */
+.statement{padding:110px 0 40px}
+.statement p{font-size:clamp(26px,4.2vw,50px);line-height:1.2;letter-spacing:-.03em;font-weight:500;margin:0;max-width:1000px}
+.statement .w{color:#cdd1da;transition:color .35s}
+.statement .w.on{color:var(--ink)}
+.statement em{color:inherit}
+
+.home-more{margin:0 12px 12px;padding:84px 0 88px;background:var(--soft);border-radius:30px}
+.home-more .stat{background:#fff;box-shadow:var(--sh)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:34px 0 0}
+.stat{background:var(--soft);border-radius:var(--r);padding:26px}
+.stat b{display:block;font-size:clamp(38px,4.6vw,58px);font-weight:500;letter-spacing:-.03em;line-height:1.05;color:var(--ink)}
+.stat span{font-size:14px;color:var(--mut)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.tile{display:flex;flex-direction:column;justify-content:space-between;min-height:210px;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:.3s;box-shadow:var(--sh)}
+.tile:hover{transform:translateY(-6px);border-color:var(--btn)}
+.tile .em{font-size:30px}
+.tile h3{margin:16px 0 4px;font-size:22px;font-weight:500;letter-spacing:-.02em}
+.tile p{margin:0;color:var(--mut);font-size:14.5px}
+.skybox{position:relative;margin:0 12px 12px;border-radius:30px;overflow:hidden;min-height:420px;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,rgba(33,84,206,.82),rgba(33,84,206,.72)),url(assets/sky-dither.png) center top/cover no-repeat,#3169d4;image-rendering:pixelated;color:#fff;padding:60px 20px;isolation:isolate}
+.skybox h2{color:#fff;max-width:760px;margin:0 auto 24px}
+
+/* ---------- games ---------- */
+.game{background:#fff;border:1px solid var(--line);border-radius:30px;padding:34px;margin-bottom:28px;overflow:hidden;box-shadow:var(--sh)}
+.ghead{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ghead img{width:76px;height:76px;border-radius:18px;box-shadow:0 8px 24px rgba(20,30,70,.18)}
+.ghead h3{margin:0;font-size:28px;line-height:1.2;font-weight:500;letter-spacing:-.02em}
+.ghead .by{color:var(--mut);font-size:14px}
+.ghead .btn{margin-left:auto;padding:11px 20px;font-size:14px}
+.gcols{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:26px}
+.gcols>div{min-width:0}
+.gshots{order:-1}
+.gtext{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
+.gcols ul{margin:0;padding-left:20px;color:var(--tx);font-size:15px}
+.gcols li{margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;align-content:flex-start}
+.chip{padding:6px 13px;border-radius:99px;background:var(--soft);border:1px solid var(--line);font-size:13px;color:var(--mut)}
+.chip.n{color:var(--blue);background:#eef1ff;border-color:#d5dcff;font-weight:500}
+.shots{display:flex;gap:14px;overflow-x:auto;max-width:100%;padding:4px 2px 14px;scroll-snap-type:x proximity;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.shots img{height:400px;width:auto;border-radius:20px;flex:none;scroll-snap-align:start;border:1px solid var(--line);cursor:zoom-in;transition:.3s;user-select:none;-webkit-user-drag:none;box-shadow:0 8px 24px rgba(20,30,70,.1)}
+.shots img:hover{transform:translateY(-6px) scale(1.02)}
+.cap{font-size:12px;color:var(--mut);margin-top:2px}
+.sec-title{margin:60px 0 18px;font-size:28px;font-weight:500;letter-spacing:-.02em}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center;padding:34px}
+.tool-fig{margin:0}
+.tool-video{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:var(--sh);cursor:pointer;background:#f4f6fa}
+.tool-fig figcaption{margin-top:12px;font-size:13px;color:var(--mut)}
+.lb.wide img{max-width:min(92vw,980px)}
+.card{background:var(--soft);border-radius:var(--r);padding:26px}
+.card h3{margin:0 0 6px;font-size:20px;font-weight:500;letter-spacing:-.01em}.card p{margin:0;color:var(--mut);font-size:15px}.card .em{font-size:28px}
+.legal{font-size:12px;color:var(--mut);margin-top:32px;border-left:3px solid var(--line);padding-left:12px}
+
+/* ---------- play ---------- */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.tab,.fb{padding:10px 20px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--tx);cursor:pointer;font-weight:500;font-size:14.5px;transition:.2s}
+.tab:hover,.fb:hover{border-color:var(--btn)}
+.tab.on,.fb.on{background:var(--btn);border-color:var(--btn);color:#fff;box-shadow:0 3px 0 var(--btn-d)}
+.grp{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);align-self:center;margin:0 4px 0 8px}
+.demo{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:48px;align-items:start}
+.phone{background:#0c0d12;border-radius:42px;padding:12px;box-shadow:0 30px 80px rgba(20,30,70,.28);max-width:min(380px,calc((100vh - 130px)*.4875 + 24px));min-width:260px;width:100%;margin:0 auto;position:sticky;top:96px}
+.screen{position:relative;border-radius:31px;overflow:hidden;background:#222;aspect-ratio:360/560;touch-action:none}
+.screen canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
+#fr{position:absolute;left:0;top:0;width:390px;height:800px;border:0;background:#fff}
+#fr[hidden]{display:none}
+.ph{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff;background:radial-gradient(500px 300px at 50% 15%,rgba(120,160,230,.55),transparent),linear-gradient(180deg,#27407a,#0c0d12)}
+.ph[hidden]{display:none}
+.phi{display:flex;flex-direction:column;gap:10px;align-items:center}
+.phi b{font-size:30px;line-height:1.1;font-weight:500;letter-spacing:-.02em}.phi span{color:#bcd0f5;font-size:13px;max-width:240px}
+.phi .btn{margin-top:12px;padding:14px 28px}
+.phf{color:#bcd0f5;font-size:12.5px;text-decoration:underline;text-underline-offset:3px}.phf:hover{color:#fff}
+#v-play{padding-top:92px}#v-play h2{font-size:clamp(30px,3.8vw,44px);margin-bottom:8px}#v-play .eyebrow{margin-bottom:12px}#v-play .sub{margin-bottom:18px;font-size:16px}
+#v-play .tabs{flex-wrap:nowrap;overflow-x:auto;margin-bottom:22px;padding-bottom:6px;scrollbar-width:none}#v-play .tabs::-webkit-scrollbar{display:none}#v-play .tab,#v-play .grp{flex:none}.phi small{color:#9fb0d6;font-size:12px;max-width:240px;min-height:32px}
+.phi .btn.p,.end .btn.p{background:var(--yel);color:#1b2a6b;box-shadow:0 4px 0 var(--yel-d)}
+.end{position:absolute;inset:0;background:rgba(10,12,30,.85);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:6px;color:#fff}
+.end.show{display:flex;animation:vin .35s ease}
+.end h3{font-size:34px;margin:0;color:#fff;font-weight:500}
+.end.lose h3{color:#ff8fb1}
+.end p{margin:0 0 14px;color:#bcc3e0}
+.end .stars{font-size:36px;letter-spacing:6px;color:#ffd23c}
+.end .btn{width:100%;max-width:240px;margin-top:6px}
+.end .btn.s{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+.info h3{margin:0 0 4px;font-size:34px;font-weight:500;letter-spacing:-.025em}
+.info .kind{color:var(--blue);font-size:14px;font-weight:500;margin-bottom:14px}
+.info>p{color:var(--tx)}
+.info h4{margin:26px 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--mut);font-weight:500}
+.info ul{margin:0;padding-left:20px;color:var(--tx)}.info li{margin-bottom:8px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.flow div{background:var(--soft);border-radius:14px;padding:12px;font-size:13px;color:var(--mut)}
+.flow b{display:block;color:var(--ink);font-size:12px;margin-bottom:2px}
+.note{margin-top:24px;font-size:13px;color:var(--mut);border-left:3px solid var(--line);padding-left:12px}
+.open{display:inline-block;margin-top:20px}
+
+/* ---------- art ---------- */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.masonry{columns:3 260px;column-gap:16px}
+.piece{break-inside:avoid;margin:0 0 16px;border-radius:22px;overflow:hidden;position:relative;cursor:zoom-in;background:var(--soft);border:1px solid var(--line)}
+.piece img{display:block;width:100%;transition:.6s}
+.piece:hover img{transform:scale(1.05)}
+.piece .meta{position:absolute;left:0;right:0;bottom:0;padding:48px 16px 14px;background:linear-gradient(transparent,rgba(8,10,25,.88));color:#fff;opacity:0;transform:translateY(8px);transition:.3s}
+.piece:hover .meta{opacity:1;transform:none}
+.piece b{display:block;font-weight:500}.piece .meta span{font-size:13px;color:#cfd4ea}
+.piece.vid{cursor:pointer}.piece .play{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:13px;padding-left:3px;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.piece.vid:hover .play{background:var(--blue);color:#fff}
+.empty{border:2px dashed var(--line);border-radius:30px;padding:54px 30px;text-align:center;background:var(--soft)}
+.empty .em{font-size:48px}.empty h3{margin:10px 0 6px;font-size:24px;font-weight:500}.empty p{color:var(--mut);max-width:520px;margin:0 auto 6px}
+code{background:#fff;padding:2px 7px;border-radius:6px;font-size:13px;color:var(--blue);border:1px solid var(--line)}
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px;align-items:start}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:28px}
+.job{position:relative;margin-bottom:30px;transition:.3s;border-radius:18px;padding:8px 14px;margin-left:-14px}
+.job:before{content:"";position:absolute;left:-36px;top:16px;width:14px;height:14px;border-radius:50%;background:var(--btn);border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.job h3{margin:0;font-size:21px;font-weight:500;letter-spacing:-.01em}.job .co{color:var(--blue);font-weight:500}
+.job .meta{font-size:13px;color:var(--mut);margin:2px 0 8px}
+.job ul{margin:0;padding-left:20px;color:var(--tx)}.job li{margin-bottom:5px}
+.tl.filtering .job{opacity:.28}
+.tl.filtering .job.hit{opacity:1;background:#eef1ff;outline:1px solid #d5dcff}
+.skill{cursor:pointer;padding:8px 15px;border-radius:99px;background:var(--soft);border:1px solid var(--line);font-size:14px;color:var(--tx);transition:.2s}
+.skill:hover{border-color:var(--btn)}
+.skill.on{background:var(--btn);color:#fff;border-color:var(--btn);box-shadow:0 3px 0 var(--btn-d)}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px}
+.me{display:flex;gap:28px;align-items:center;margin-bottom:26px}
+.me img{width:170px;height:170px;flex:none;border-radius:50%;object-fit:cover;background:#fff;border:4px solid #fff;box-shadow:0 12px 34px rgba(20,40,100,.2),0 0 0 1px var(--line)}
+.me .sub{margin:0}
+@media(max-width:600px){.me{flex-direction:column;align-items:flex-start;gap:18px}.me img{width:140px;height:140px}}
+.sticky{position:sticky;top:104px}
+.sticky h3{font-weight:500;font-size:22px;letter-spacing:-.01em}
+
+/* ---------- contact ---------- */
+.big{font-size:clamp(26px,5.4vw,64px);font-weight:500;letter-spacing:-.035em;word-break:break-word;text-decoration:none}
+.big:hover{color:var(--blue)}
+.center{text-align:center}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+footer{text-align:center;font-size:13px;color:var(--mut);padding:30px 20px 100px}
+
+/* ---------- lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(8,10,20,.93);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:20px}
+.lb.on{display:flex;animation:vin .25s ease}
+.lb img{max-width:min(92vw,520px);max-height:80vh;border-radius:22px;box-shadow:0 30px 100px rgba(0,0,0,.7)}
+.lb .x,.lb .nv{position:absolute;border:0;background:rgba(255,255,255,.14);color:#fff;width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer;transition:.2s}
+.lb .x{top:18px;right:18px}.lb .pv{left:18px;top:50%}.lb .nx{right:18px;top:50%}
+.lb .x:hover,.lb .nv:hover{background:#fff;color:var(--ink)}
+.lb .ct{color:#b8bdd4;font-size:14px}
+.lb .lbl{padding:9px 20px;font-size:14px;margin-top:2px}.lb .lbl[hidden]{display:none}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--btn);color:#fff;box-shadow:0 4px 0 var(--btn-d);padding:11px 22px;border-radius:99px;font-weight:500;opacity:0;pointer-events:none;transition:.3s;z-index:120}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:900px){.stats,.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.phone{position:static;max-width:380px}.gtext,.about,.demo,.tools{grid-template-columns:minmax(0,1fr)}.game{padding:22px}.shots img{height:300px}.ghead .btn{margin-left:0}.flow{grid-template-columns:repeat(2,1fr)}.sticky{position:static}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+/* pixel font on buttons */
+.btn,.nav a.l,.nav a.cta,.tab,.fb,.skill{font-family:var(--pix);font-weight:400;letter-spacing:.01em}
+.btn{font-size:16px}
+.nav a.l,.nav a.cta{font-size:15px}
+.tab,.fb{font-size:14px}.skill{font-size:13px}
+@media(max-width:760px){.nav a.l,.nav a.cta{font-size:12px;letter-spacing:0}}
+@media(max-width:900px){.card.feat{grid-template-columns:minmax(0,1fr);gap:22px;padding:22px}}
+/* visible keyboard focus: blue ring on light areas, yellow on the blue sections */
+a:focus-visible,button:focus-visible,.tab:focus-visible,.fb:focus-visible,.skill:focus-visible{outline:3px solid var(--btn);outline-offset:3px;border-radius:99px}
+.hero a:focus-visible,.hero button:focus-visible,.skybox a:focus-visible,.ph a:focus-visible,.ph button:focus-visible{outline-color:var(--yel)}
+.hc:focus-visible{outline:3px solid var(--yel);outline-offset:4px}
+
+/* ---------- richer pages: tinted dotted paper, header bands, strip, footer ---------- */
+:root{--paper:#eef2fb}
+body{background-color:var(--paper);background-image:radial-gradient(circle,#d2dbf1 1.4px,transparent 1.7px);background-size:26px 26px}
+.card,.tab,.fb,.flow div{background:#fff}
+.card{box-shadow:var(--sh)}
+.home-more{background:#fff}.home-more .stat{background:var(--soft);box-shadow:none}
+.view:not(#v-home){padding:0 0 100px}
+.phead{position:relative;margin:12px 12px 0;padding:118px 0 54px;border-radius:30px;overflow:hidden;color:#fff;background:linear-gradient(180deg,rgba(33,84,206,.92),rgba(33,84,206,.8)),url(assets/sky-dither.png) center bottom/cover no-repeat,#3169d4;image-rendering:pixelated}
+#v-games .phead{background-position:center bottom,20% 100%,0 0}
+#v-play .phead{background-position:center bottom,80% 40%,0 0}
+#v-art .phead{background-position:center bottom,50% 0,0 0}
+#v-about .phead{background-position:center bottom,0 70%,0 0}
+#v-contact .phead{background-position:center bottom,100% 30%,0 0;text-align:center}
+.phead .eyebrow{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.4);color:#fff;backdrop-filter:blur(8px)}
+.phead .eyebrow:before{color:#fff}
+.phead h2{color:#fff;margin-bottom:12px;text-shadow:0 4px 30px rgba(20,60,150,.4)}
+.phead .sub{color:rgba(255,255,255,.92);margin:0;max-width:640px;text-shadow:0 2px 14px rgba(20,60,150,.5)}
+#v-contact .phead .sub{margin-inline:auto}
+.view .wrap.body{padding-top:56px}
+#v-play .phead{padding:96px 0 30px}#v-play .wrap.body{padding-top:30px}
+.strip{display:flex;align-items:center;justify-content:center;gap:18px 26px;flex-wrap:wrap;padding-top:46px}
+.strip-l{font:15px/1 var(--pix);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.strip-r{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.app{display:flex;align-items:center;gap:12px;padding:10px 20px 10px 10px;background:#fff;border:1px solid var(--line);border-radius:20px;text-decoration:none;box-shadow:var(--sh);transition:.25s}
+.app:hover{transform:translateY(-3px);border-color:var(--btn)}
+.app img{width:48px;height:48px;border-radius:12px;display:block}
+.app b{display:block;font-weight:600;line-height:1.2}.app small{display:block;color:var(--mut);font-size:12.5px;line-height:1.3}
+.statement{padding-top:72px}
+.foot{position:relative;margin:48px 12px 12px;padding:56px 0 24px;border-radius:30px;overflow:hidden;color:#fff;background:linear-gradient(180deg,rgba(33,84,206,.9),rgba(33,84,206,.82)),url(assets/sky-dither.png) center/cover no-repeat,#3169d4;image-rendering:pixelated}
+.foot-in{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}
+.foot-brand b{display:block;font:600 28px/1.1 var(--pix);letter-spacing:.01em}
+.foot-brand span{color:rgba(255,255,255,.85);font-size:14px}
+.foot-links{display:flex;gap:6px 22px;flex-wrap:wrap}
+.foot-links a{color:#fff;text-decoration:none;font:15px/1 var(--pix);padding:8px 0;border-bottom:2px solid transparent;opacity:.92}
+.foot-links a:hover{border-bottom-color:var(--yel);opacity:1}
+.foot .btn.p{background:var(--yel);color:#1b2a6b;box-shadow:0 4px 0 var(--yel-d)}
+.tools.help{grid-template-columns:repeat(3,minmax(0,1fr));text-align:left}
+.center .sec-title{text-align:center}
+@media(max-width:900px){.tools.help{grid-template-columns:minmax(0,1fr)}}
+.foot small{display:block;text-align:center;margin-top:34px;color:rgba(255,255,255,.75);font-size:13px}
+@media(max-width:900px){.phead{padding:104px 0 40px}#v-play .phead{padding:90px 0 26px}.foot{margin-bottom:96px}.foot-in{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="logo" href="#/home" aria-label="Home">R</a>
+  <a class="l" href="#/home" data-r="home">Home</a>
+  <a class="l" href="#/games" data-r="games">Shipped</a>
+  <a class="l" href="#/play" data-r="play">Play</a>
+  <a class="l" href="#/art" data-r="art">Art</a>
+  <a class="l" href="#/about" data-r="about">About</a>
+  <a class="cta" href="#/contact">Contact</a>
+</nav>
+
+<!-- ============ HOME ============ -->
+<main>
+<section class="view" id="v-home">
+  <div class="hero" id="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">Level designer · 400+ levels shipped</span>
+      <h1>Games that feel <em>good,</em><br>levels that <em>teach.</em></h1>
+      <p>I'm Ruben, a level designer at Tripledot Studios. I tune physics-puzzle levels for live games like Angry Smash and Brick Smash, build the tools that speed up level work, and prototype ideas fast with AI.</p>
+      <a class="btn p" href="#/games">See my games</a> <a class="btn s" href="#/play">Play prototypes</a> <a class="btn s cv-hero" target="_blank" rel="noopener" href="assets/CV-Muhammad-Ruben-Lukman-2026.pdf">View CV</a>
+    </div>
+    <div class="spin" id="spin"><div class="ring" id="ring"></div></div>
+    <div class="spin-ui"><button id="spPrev" aria-label="Previous picture">‹</button><span id="spLbl">Drag to spin</span><button id="spNext" aria-label="Next picture">›</button></div>
+  </div>
+
+  <div class="wrap strip reveal">
+    <span class="strip-l">Shipped at Tripledot Studios</span>
+    <div class="strip-r">
+      <a class="app" href="#/games"><img src="assets/appstore/angry-smash/icon.jpg" alt="" width="48" height="48"><span><b>Angry Smash</b><small>400+ levels · 323 approved</small></span></a>
+      <a class="app" href="#/games"><img src="assets/appstore/brick-smash/icon.jpg" alt="" width="48" height="48"><span><b>Brick Smash</b><small>158 levels reviewed · 11 created</small></span></a>
+      <a class="app" href="#/games"><img src="assets/appstore/puzzle-solitaire/icon.jpg" alt="" width="48" height="48"><span><b>Puzzle Solitaire</b><small>583 AI videos · 582 QA approved</small></span></a>
+    </div>
+  </div>
+
+  <div class="wrap statement"><p id="statement">I design physics-puzzle levels, build the tools that make level work faster, and turn ideas into playable prototypes with AI. My work has shipped in live games on the App Store at Tripledot Studios, and I love making things players want to tap.</p></div>
+
+  <div class="home-more"><div class="wrap">
+    <span class="eyebrow">At a glance</span>
+    <h2>Numbers from <em>real, live games.</em></h2>
+    <div class="stats">
+      <div class="stat reveal"><b data-n="400" data-s="+">0</b><span>Angry Smash levels created &amp; updated</span></div>
+      <div class="stat reveal"><b data-n="323">0</b><span>approved for release, none flagged for redo</span></div>
+      <div class="stat reveal"><b data-n="158">0</b><span>Brick Smash levels playtested &amp; reviewed</span></div>
+      <div class="stat reveal"><b data-n="583">0</b><span>AI videos for Puzzle Solitaire, 582 approved by QA</span></div>
+    </div>
+    <div class="tiles">
+      <a class="tile reveal" href="#/games"><div class="em">📱</div><div><h3>Shipped</h3><p>Angry Smash, Brick Smash and Puzzle Solitaire, live on the App Store.</p></div></a>
+      <a class="tile reveal" href="#/play"><div class="em">🎮</div><div><h3>Play</h3><p>Nine prototypes you can play right here in the browser.</p></div></a>
+      <a class="tile reveal" href="#/art"><div class="em">🎨</div><div><h3>Art</h3><p>Ads, video, photography and illustration.</p></div></a>
+      <a class="tile reveal" href="#/about"><div class="em">🧭</div><div><h3>About</h3><p>From graphic design to game levels. Click a skill to explore.</p></div></a>
+    </div>
+  </div></div>
+
+  <div class="skybox">
+    <div><span class="eyebrow" style="background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.4);color:#fff">Open to new projects</span><h2>Let's make something <em>players love.</em></h2><a class="btn p" href="#/contact">Get in touch</a></div>
+  </div>
+</section>
+
+<!-- ============ GAMES ============ -->
+<section class="view" id="v-games"><header class="phead"><div class="wrap"><span class="eyebrow">Shipped work · Tripledot Studios</span><h2>Games I've <em>worked on.</em></h2><p class="sub">Live titles on the App Store. Click any screenshot to zoom, or drag the strip sideways.</p></div></header><div class="wrap body">
+
+  <article class="game reveal" id="g-angry"></article>
+  <article class="game reveal" id="g-brick"></article>
+  <article class="game reveal" id="g-puzzle"></article>
+
+  <h3 class="sec-title">Tools I build around the levels</h3>
+  <p class="sub" style="margin:-6px 0 20px;font-size:16px">Making levels is half the job. The other half is making level work faster for the whole team.</p>
+  <div class="tools">
+    <div class="card feat">
+      <div><div class="em">🛠️</div><h3>Brick Smash level loader</h3>
+        <p>A small desktop tool I built for testing levels faster. Paste a level's JSON, press Load, and it opens in the emulator, so you can test a level without needing a test phone. My team uses it to create and review Brick Smash levels, and it works for any game that stores its level data as JSON.</p>
+        <div class="chips" style="margin-top:16px"><span class="chip n">JSON → emulator</span><span class="chip">No test phone needed</span><span class="chip">Works with any JSON-level game</span></div></div>
+      <figure class="tool-fig">
+        <video class="tool-video" muted loop playsinline preload="metadata" poster="assets/tools/level-loader-poster.jpg" width="960" height="764" aria-label="Screen recording of the Brick Smash level loader: level JSON is pasted, Load is pressed, and the level builds in the emulator">
+          <source src="assets/tools/level-loader-demo.mp4" type="video/mp4"><source src="assets/tools/level-loader-demo.webm" type="video/webm">
+        </video>
+        <figcaption>A real run: paste the JSON, press Load, and the level builds in the emulator. 27 seconds, no sound. Click to pause.</figcaption>
+      </figure>
+    </div>
+    <div class="card"><div class="em">🤖</div><h3>Auto-play testing kit</h3><p>Plays levels automatically, so the team can test and review them faster.</p></div>
+    <div class="card"><div class="em">🎈</div><h3>Pop Fest editor: draw &amp; paint</h3><p>I proposed and built manual draw &amp; paint in the level editor. Before, designers had to re-place an item to fix a wrong colour. I also created levels for the game.</p></div>
+  </div>
+  <p class="legal">Game names, icons and screenshots belong to Tripledot Studios Limited and are shown here to document my work on these titles. Numbers are from my own work records.</p>
+</div></section>
+
+<!-- ============ PLAY ============ -->
+<section class="view" id="v-play"><header class="phead"><div class="wrap"><span class="eyebrow">Playable</span><h2>Things I've <em>built to play.</em></h2><p class="sub">Nine prototypes: six full mobile games (one built on my teammate's Titan Smash) and three playable-ad concepts. Pick one and tap Play.</p></div></header><div class="wrap body">
+  <div class="tabs" id="tabs"></div>
+  <div class="demo">
+    <div class="phone"><div class="screen">
+      <canvas id="cv"></canvas>
+      <iframe id="fr" title="Playable prototype" allow="fullscreen" hidden></iframe>
+      <div class="ph" id="ph" hidden><div class="phi"><b id="phT"></b><span id="phK"></span><button class="btn p" id="phB">▶ Tap to play</button><a class="phf" id="phF" target="_blank" rel="noopener">or open full screen ↗</a><small id="phS"></small></div></div>
+      <div class="end" id="end"><div class="stars" id="eStars"></div><h3 id="eTitle"></h3><p id="eSub"></p><button class="btn p" id="eCta"></button><button class="btn s" id="eRetry">↻ Replay</button></div>
+    </div></div>
+    <div class="info" id="info"></div>
+  </div>
+</div></section>
+
+<!-- ============ ART ============ -->
+<section class="view" id="v-art"><header class="phead"><div class="wrap"><span class="eyebrow">Art &amp; visuals</span><h2>Made with <em>pixels &amp; prompts.</em></h2><p class="sub">Ads and social content, video, photography and personal illustration. Filter by type, click a piece to zoom, and tap ▶ tiles to watch the video.</p></div></header><div class="wrap body">
+  <div class="filters" id="filters"></div>
+  <div class="masonry" id="masonry"></div>
+  <div class="empty" id="empty" hidden>
+    <div class="em">🎨</div>
+    <h3>Art gallery is being curated</h3>
+    <p>Add your pieces to <code>art-data.js</code> and drop the image files in <code>assets/art/</code>. They will appear here with filters and a zoom viewer.</p>
+  </div>
+</div></section>
+
+<!-- ============ ABOUT ============ -->
+<section class="view" id="v-about"><header class="phead"><div class="wrap"><span class="eyebrow">About</span><h2>From graphic design to <em>game levels.</em></h2></div></header><div class="wrap body">
+  <div class="about">
+    <div>
+      <div class="me"><img src="assets/about-me.jpg" alt="Pixel-art portrait of Ruben Lukman" width="170" height="170"><p class="sub">I'm Muhammad Ruben Lukman, an AI artist and level designer at Tripledot Studios in Jakarta. I design and playtest physics-puzzle levels, build tools that make level work faster, and use AI to turn ideas into playable prototypes quickly. My background is visual communication design.</p></div>
+      <p style="margin:0 0 28px"><a class="btn p" target="_blank" rel="noopener" href="assets/CV-Muhammad-Ruben-Lukman-2026.pdf">Download my CV ↓</a></p>
+      <div class="tl" id="tl">
+        <div class="job" data-t="level game ai tools"><h3>AI Artist / Level Designer</h3><div class="co">Tripledot Studios</div><div class="meta">Mar 2026 – present · Jakarta · Hybrid · Contract</div>
+          <ul><li>400+ Angry Smash levels across 11 mechanics (glass, ice, TNT, propeller, multi-table and more): 323 approved for release.</li>
+          <li>Brick Smash: physics tuning, playtesting and reviews of 158 levels, plus 11 levels created.</li>
+          <li>Pop Fest levels, a level-editor draw &amp; paint feature, and team tools (level JSON tool, auto-play testing kit).</li>
+          <li>AI visuals and 583 AI videos (Scenario) for Puzzle Solitaire: 582 approved by QA.</li></ul></div>
+        <div class="job" data-t="design video brand"><h3>Freelance Graphic Designer</h3><div class="co">Ringkas</div><div class="meta">Feb 2024 – Mar 2026 · Jakarta</div>
+          <ul><li>Visual identities and social media kits for multiple clients; Reels/TikTok video in CapCut, always on deadline.</li></ul></div>
+        <div class="job" data-t="design video brand"><h3>Graphic Design Intern</h3><div class="co">Ringkas</div><div class="meta">Oct 2023 – Jan 2024</div>
+          <ul><li>Digital assets for platform launches and promo video edits for ads and offline campaigns.</li></ul></div>
+        <div class="job" data-t="design brand"><h3>Creative Graphic Designer (Intern)</h3><div class="co">KoinWorks</div><div class="meta">Aug 2022 – Mar 2023 · South Jakarta</div>
+          <ul><li>Educational and promotional social content for a fintech company; brand image retouching in Photoshop.</li></ul></div>
+      </div>
+    </div>
+    <div class="sticky">
+      <h3 style="margin:0">Skills <small style="color:var(--mut);font-weight:400;font-size:13px">· click to highlight where I used them</small></h3>
+      <div class="skills" id="skills">
+        <span class="skill" data-k="level">Level Design</span><span class="skill" data-k="game">Game Prototyping</span><span class="skill" data-k="level">Playtesting &amp; Review</span><span class="skill" data-k="level">Physics Tuning</span><span class="skill" data-k="tools">Level Tool Development</span>
+        <span class="skill" data-k="ai">AI Prompting</span><span class="skill" data-k="ai">Vibe Coding (Claude)</span><span class="skill" data-k="ai">Scenario</span>
+        <span class="skill" data-k="design">Photoshop</span><span class="skill" data-k="design">Illustrator</span><span class="skill" data-k="video">Premiere Pro</span><span class="skill" data-k="video">CapCut</span><span class="skill" data-k="design">Figma</span><span class="skill" data-k="brand">Branding &amp; Identity</span>
+      </div>
+      <div class="card"><h3>Education</h3><p>B.A. Visual Communication Design (Graphic Design), Universitas Pembangunan Jaya, 2020–2025</p></div>
+      <div class="card" style="margin-top:12px"><h3>Languages</h3><p>Bahasa Indonesia (native) · English (fluent)</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ CONTACT ============ -->
+<section class="view" id="v-contact"><header class="phead"><div class="wrap"><span class="eyebrow">Contact</span><h2>Let's make something <em>great.</em></h2><p class="sub" style="margin-inline:auto">I'm looking for my next Level Designer role. Send me a note, or have a look at the CV, and I'll reply as soon as I can.</p></div></header><div class="wrap center body">
+  <a class="big" href="mailto:mrubenlukman@gmail.com">mrubenlukman@gmail.com</a>
+  <div class="links">
+    <a class="btn p" href="mailto:mrubenlukman@gmail.com">Email me</a>
+    <button class="btn s" id="copy">Copy email</button>
+    <a class="btn s" target="_blank" rel="noopener" href="assets/CV-Muhammad-Ruben-Lukman-2026.pdf">Download CV ↓</a>
+    <a class="btn s" target="_blank" rel="noopener" href="https://www.linkedin.com/in/ruben-lukman-408511240">LinkedIn</a>
+  </div>
+  <p style="color:var(--mut);margin-top:30px">Tangerang Selatan, Banten · Indonesia</p>
+  <h3 class="sec-title" style="margin-top:72px">What I can help with</h3>
+  <div class="tools help">
+    <div class="card"><div class="em">🎯</div><h3>Level design</h3><p>Physics-puzzle levels, difficulty tuning and playtesting for live mobile games. 400+ levels shipped in Angry Smash, plus level reviews for Brick Smash.</p></div>
+    <div class="card"><div class="em">🛠️</div><h3>Tools &amp; prototypes</h3><p>Level loaders, auto-play testing and playable prototypes that speed up production and let ideas be tried in the browser.</p></div>
+    <div class="card"><div class="em">🎨</div><h3>AI-assisted art</h3><p>Visual assets and videos for puzzle games, made with generative AI tools like Scenario, plus a design background in branding and social content.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand"><b>Ruben Lukman</b><span>Level designer · Jakarta, Indonesia</span></div>
+    <nav class="foot-links" aria-label="Footer"><a href="#/home">Home</a><a href="#/games">Shipped</a><a href="#/play">Play</a><a href="#/art">Art</a><a href="#/about">About</a><a href="#/contact">Contact</a></nav>
+    <a class="btn p" href="#/contact">Get in touch</a>
+  </div>
+  <small>© 2026 Muhammad Ruben Lukman</small>
+</footer>
+
+<div class="lb" id="lb"><button class="x" aria-label="Close">✕</button><button class="nv pv" aria-label="Previous">‹</button><img id="lbi" alt=""><button class="nv nx" aria-label="Next">›</button><div class="ct" id="lbc"></div><a class="btn s lbl" id="lbl" target="_blank" rel="noopener" hidden>View original ↗</a></div>
+<div class="toast" id="toast">Email copied</div>
+
+<script src="art-data.js"></script>
+<script src="play.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* ---------- app store data ---------- */
+const GAMES={
+ angry:{el:'g-angry',slug:'angry-smash',n:7,name:'Angry Smash',full:'Angry Smash – Physics Puzzle',url:'https://apps.apple.com/us/app/angry-smash-physics-puzzle/id6785384304',
+  role:'Level Designer',chips:[['400+','levels'],['323','approved'],['11','mechanics']],tags:['Physics puzzle','Cannon','Destruction'],
+  pts:['Created and updated 400+ levels across 11 mechanics: glass, ice, TNT, propeller, multi-table and more.','323 levels approved for release and 313 placed in the publish order, with none flagged for redo.','Tuned level difficulty and structure so shots feel fair and destruction feels rewarding.']},
+ brick:{el:'g-brick',slug:'brick-smash',n:8,name:'Brick Smash',full:'Brick Smash – Puzzle Game',url:'https://apps.apple.com/us/app/brick-smash-puzzle-game/id6823085361',
+  role:'Level Designer · Playtester · Tool Builder',chips:[['158','levels reviewed'],['11','levels created']],tags:['Physics puzzle','Toy bricks','Cannon'],
+  pts:['Tuned physics, playtested and reviewed levels: fun ratings plus written feedback on 158 levels.','Created 11 levels myself.','Built a Brick Smash level JSON tool and an auto-play testing kit that speed up level creation and review for the team.']},
+ puzzle:{el:'g-puzzle',slug:'puzzle-solitaire',n:5,name:'Puzzle Solitaire',full:'Puzzle Solitaire',url:'https://apps.apple.com/us/app/puzzle-solitaire/id6757487581',
+  role:'AI Artist',chips:[['583','AI videos'],['582','QA approved'],['543','QA verified']],tags:['Solitaire','Picture puzzle','Card game'],
+  pts:['Created visual assets for the game as an AI artist.','Generated 583 AI videos with Scenario: 582 approved by QA review, 543 QA verified.']}
+};
+Object.values(GAMES).forEach(g=>{
+ const imgs=Array.from({length:g.n},(_,i)=>`assets/appstore/${g.slug}/${i+1}.jpg`);g.imgs=imgs;
+ $('#'+g.el).innerHTML=`<div class="ghead"><img src="assets/appstore/${g.slug}/icon.jpg" alt="${g.name} icon"><div><h3>${g.name}</h3><div class="by">Tripledot Studios · My role: ${g.role}</div></div><a class="btn s" target="_blank" rel="noopener" href="${g.url}">View on App Store ↗</a></div>
+ <div class="gcols"><div class="gtext"><ul>${g.pts.map(p=>`<li>${p}</li>`).join('')}</ul><div class="chips">${g.chips.map(c=>`<span class="chip n">${c[0]} ${c[1]}</span>`).join('')}${g.tags.map(t=>`<span class="chip">${t}</span>`).join('')}</div></div>
+ <div class="gshots"><div class="shots">${imgs.map((s,i)=>`<img src="${s}" loading="lazy" alt="${g.name} screenshot ${i+1}" data-g="${g.el}" data-i="${i}" draggable="false">`).join('')}</div><div class="cap">App Store screenshots · tap to zoom</div></div></div>`;
+});
+
+/* ---------- lightbox ---------- */
+let LB={list:[],i:0};
+function lbShow(){const it=LB.list[LB.i];$('#lbi').src=it.src||it;$('#lbi').alt=it.t||'';$('#lbc').textContent=(it.t?it.t+' · ':'')+(LB.i+1)+' / '+LB.list.length;const a=$('#lbl');a.hidden=!it.l;if(it.l)a.href=it.l}
+function lbOpen(list,i){LB={list,i};lbShow();$('#lb').classList.add('on')}
+function lbClose(){$('#lb').classList.remove('on','wide')}
+function lbMove(d){LB.i=(LB.i+d+LB.list.length)%LB.list.length;lbShow()}
+$('#lb .x').onclick=lbClose;$('#lb .pv').onclick=e=>{e.stopPropagation();lbMove(-1)};$('#lb .nx').onclick=e=>{e.stopPropagation();lbMove(1)};
+$('#lb').onclick=e=>{if(e.target.id==='lb')lbClose()};
+addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lbMove(-1);if(e.key==='ArrowRight')lbMove(1)});
+let sx=0;$('#lb').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});$('#lb').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)lbMove(d>0?-1:1)});
+document.addEventListener('click',e=>{const im=e.target.closest('.shots img');if(im){const g=Object.values(GAMES).find(x=>x.el===im.dataset.g);lbOpen(g.imgs.map(s=>({src:s,t:g.name})),+im.dataset.i)}});
+/* level-loader clip: plays silently while on screen, click to pause */
+const tv=$('.tool-video');
+if(tv){if(matchMedia('(prefers-reduced-motion: reduce)').matches){tv.controls=true}
+ else{
+  const mostlyVisible=()=>{const r=tv.getBoundingClientRect();if(!r.height)return false;const h=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);return h/r.height>=.4};
+  const sync=()=>{if(document.hidden||!tv.offsetParent||!mostlyVisible()){if(!tv.paused)tv.pause();return}if(tv.paused&&!tv.dataset.user)tv.play().catch(()=>{})};
+  let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;sync()})};
+  ['scroll','resize','hashchange','load','visibilitychange'].forEach(ev=>addEventListener(ev,req,{passive:true}));
+  setInterval(sync,600);
+  tv.addEventListener('click',()=>{if(tv.paused){delete tv.dataset.user;tv.play().catch(()=>{})}else{tv.dataset.user='1';tv.pause()}})}}
+/* drag-scroll on screenshot strips */
+$$('.shots').forEach(el=>{let d=false,x=0,s=0,moved=false;el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;d=true;moved=false;x=e.clientX;s=el.scrollLeft});
+ addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-x;if(Math.abs(dx)>4)moved=true;el.scrollLeft=s-dx});
+ addEventListener('pointerup',()=>{d=false});el.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault()}},true)});
+
+/* ---------- hero: revolver carousel (App Store shots + playable prototypes) ---------- */
+/* type app = zoom the App Store screenshots; type play = open that prototype on the Play tab */
+const HC=[
+ {t:'app',s:'angry-smash',i:1},{t:'play',n:'Tessellate',img:'tessellate'},
+ {t:'app',s:'brick-smash',i:1},{t:'play',n:'Titan Smash',img:'titan-smash'},
+ {t:'app',s:'puzzle-solitaire',i:1},{t:'play',n:'Seed Sort',img:'seed-sort'},
+ {t:'app',s:'angry-smash',i:3},{t:'play',n:'Pop Out 3D',img:'pop-out-3d'},
+ {t:'app',s:'brick-smash',i:4},{t:'play',n:'Cozy Cove',img:'cozy-cove'},
+ {t:'app',s:'puzzle-solitaire',i:3},{t:'play',n:'Tidewhistle',img:'tidewhistle'},
+ {t:'app',s:'angry-smash',i:5},{t:'play',n:'Smash Tower',img:'ad-smash'},
+ {t:'play',n:'Brick Rush',img:'ad-brick'},{t:'play',n:'Pop Rush',img:'ad-pop'}
+];
+const NAMES={'angry-smash':'Angry Smash','brick-smash':'Brick Smash','puzzle-solitaire':'Puzzle Solitaire'};
+const N=HC.length,STEP=360/N,ring=$('#ring'),spin=$('#spin'),lbl=$('#spLbl');
+const cards=HC.map((c,i)=>{const el=document.createElement('div');el.className='hc';el.dataset.i=i;
+ c.src=c.t==='app'?'assets/appstore/'+c.s+'/'+c.i+'.jpg':'assets/protos/'+c.img+'.jpg';
+ c.name=c.t==='app'?NAMES[c.s]:c.n;
+ el.innerHTML='<img src="'+c.src+'" alt="'+c.name+'" draggable="false">'+(c.t==='play'?'<span class="tag">▶ Play</span>':'');ring.appendChild(el);return el});
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let th=0,vel=0,target=null,drag=false,lastX=0,moved=0,GAP=200,K=STEP/200,cw=150,wt=0,lastFront=-1;
+let lastAct=-1e9,hover=false,driftV=0,prevTh=0,lean=0,introT=performance.now(),lastT=performance.now();
+const DRIFT=RM?0:.17; /* degrees per frame at 60fps: about one picture every 2 seconds */
+const snap=()=>Math.round(th/STEP)*STEP;
+const act=()=>{lastAct=performance.now()};
+function size(){const vw=innerWidth;const room=innerHeight-24-($('.hero-copy').offsetTop+$('.hero-copy').offsetHeight)-24;cw=Math.round(Math.max(104,Math.min(190,vw*.12,(room-130)/2.17)));GAP=Math.round(cw*1.2);K=STEP/GAP;spin.style.height=Math.round(cw*2.17+130)+'px';
+ cards.forEach(el=>{el.style.width=cw+'px';el.style.marginLeft=(-cw/2)+'px'});
+ ring.style.bottom='84px'}
+size();addEventListener('resize',size);addEventListener('load',size);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(size);
+spin.addEventListener('pointerdown',e=>{act();drag=true;target=null;lastX=e.clientX;moved=0;vel=0});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lastX;lastX=e.clientX;moved+=Math.abs(dx);th+=dx*K;vel=Math.max(-STEP*.3,Math.min(STEP*.3,dx*K))});
+addEventListener('pointerup',()=>{if(!drag)return;drag=false;act();if(Math.abs(vel)<.5)target=snap()});
+addEventListener('pointercancel',()=>{drag=false;act();target=snap()});
+spin.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
+spin.addEventListener('pointerleave',()=>{hover=false;act()});
+function openCard(c){if(c.t==='play'){window.playWant=c.n;location.hash='#/play'}else{const g=Object.values(GAMES).find(x=>x.slug===c.s);lbOpen(g.imgs.map(s=>({src:s,t:g.name})),c.i-1)}}
+ring.addEventListener('click',e=>{const el=e.target.closest('.hc');if(!el||moved>=6)return;act();const i=+el.dataset.i,a=((i*STEP+th)%360+540)%360-180;
+ if(Math.abs(a)<STEP/2)openCard(HC[i]);else{target=th-a;vel=0}});
+const go=d=>{act();target=(Math.round(th/STEP)+d)*STEP;vel=0};
+$('#spPrev').onclick=()=>go(1);$('#spNext').onclick=()=>go(-1);
+addEventListener('keydown',e=>{if($('#lb').classList.contains('on')||(location.hash.replace('#/','')||'home')!=='home')return;if(e.key==='ArrowLeft')go(1);if(e.key==='ArrowRight')go(-1)});
+spin.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();act();th-=e.deltaX*K;vel=0;target=null;clearTimeout(wt);wt=setTimeout(()=>{target=snap()},140)}},{passive:false});
+addEventListener('hashchange',()=>{if((location.hash.replace('#/','')||'home')==='home')introT=performance.now()});
+function heroLoop(now){
+ const dt=Math.min(.05,(now-lastT)/1000||.016);lastT=now;const f=dt*60;
+ if((location.hash.replace('#/','')||'home')==='home'){
+  if(!drag){
+   if(target!==null){th+=(target-th)*(1-Math.pow(.86,f));if(Math.abs(target-th)<.05){th=target;target=null}}
+   else if(Math.abs(vel)>.02){th+=vel*f;vel*=Math.pow(.92,f);if(Math.abs(vel)<=.02){vel=0;target=snap()}}
+  }
+  /* idle auto-drift: starts about 2 seconds after you stop touching it and pauses while the mouse is over it */
+  const canDrift=!drag&&target===null&&Math.abs(vel)<=.02&&!hover&&now-lastAct>2200;
+  driftV+=((canDrift?DRIFT:0)-driftV)*(1-Math.pow(.94,f));
+  th-=driftV*f;
+  const speed=(th-prevTh)/Math.max(dt,.001)*GAP/STEP;prevTh=th; /* signed px per second */
+  lean+=(Math.max(-7,Math.min(7,speed*.006))-lean)*(1-Math.pow(.88,f));
+  let front=-1;const half=innerWidth/2+cw;const intro=RM?9:(now-introT)/1000;
+  /* flat, evenly spaced row (same size, same brightness) that wraps endlessly, with a gentle wave, a lean into the motion and a fly-in on load */
+  cards.forEach((el,i)=>{const a=((i*STEP+th)%360+540)%360-180,x=a/STEP*GAP,k=Math.abs(a/STEP);
+   const p=RM?1:Math.min(1,Math.max(0,(intro-.05*k)/.8)),e=1-Math.pow(1-p,3);
+   const wave=RM?0:Math.sin(now*.0016+i*.85)*7;
+   const rot=lean*(.6+.4*Math.sin(i*1.7))+(RM?0:Math.sin(now*.0011+i*1.3)*.9);
+   el.style.transform='translate('+x.toFixed(1)+'px,'+(wave+(1-e)*180).toFixed(1)+'px) rotate('+rot.toFixed(2)+'deg)';
+   el.style.opacity=e.toFixed(2);
+   el.style.visibility=Math.abs(x)>half?'hidden':'visible';
+   const fr=Math.abs(a)<STEP/2;el.classList.toggle('front',fr);if(fr)front=i});
+  if(front!==lastFront&&front>=0){lastFront=front;const c=HC[front];lbl.textContent=c.name+' · tap to '+(c.t==='play'?'play':'zoom')}
+ }
+ requestAnimationFrame(heroLoop)}
+requestAnimationFrame(heroLoop);
+
+/* ---------- scroll-filled statement ---------- */
+const st=$('#statement');st.innerHTML=st.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');
+const words=$$('#statement .w');
+function fillStatement(){if((location.hash.replace('#/','')||'home')!=='home')return;const r=st.getBoundingClientRect(),vh=innerHeight;
+ const p=Math.min(1,Math.max(0,(vh*.88-r.top)/(r.height+vh*.35)));const n=Math.round(words.length*p);words.forEach((w,i)=>w.classList.toggle('on',i<n))}
+addEventListener('scroll',fillStatement,{passive:true});addEventListener('resize',fillStatement);
+
+/* ---------- count-up + reveal ---------- */
+function activate(el){if(el.classList.contains('in'))return;el.classList.add('in');io.unobserve(el);
+ const b=el.querySelector('b[data-n]');if(b){const n=+b.dataset.n,s=b.dataset.s||'',st0=performance.now();(function f(now){const k=Math.min(1,(now-st0)/1100);b.textContent=Math.round(n*(1-Math.pow(1-k,3)))+s;if(k<1)requestAnimationFrame(f)})(st0)}}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)activate(e.target)}),{threshold:.15});
+function watch(){$$('.reveal:not(.in)').forEach(el=>io.observe(el))}
+/* safety net for browsers that don't deliver visibility events: reveal anything that is on screen */
+setInterval(()=>$$('.reveal:not(.in)').forEach(el=>{if(!el.offsetParent)return;const r=el.getBoundingClientRect();if(r.top<innerHeight*.92&&r.bottom>0)activate(el)}),500);
+
+/* ---------- art ---------- */
+const ART=window.ART||[];let artCat='All';
+function renderArt(){const cats=['All',...new Set(ART.map(a=>a.cat))];
+ $('#filters').innerHTML=ART.length?cats.map(c=>`<button class="fb ${c===artCat?'on':''}" data-c="${c}">${c}</button>`).join(''):'';
+ const list=ART.filter(a=>artCat==='All'||a.cat===artCat);
+ $('#empty').hidden=ART.length>0;
+ $('#masonry').innerHTML=list.map((a,i)=>`<figure class="piece${a.video?' vid':''}" data-i="${i}"><img src="${a.img}" alt="${a.title}" loading="lazy">${a.video?'<span class="play">▶</span>':''}<div class="meta"><b>${a.title}</b><span>${a.cat}${a.desc?' · '+a.desc:''}</span></div></figure>`).join('');
+ $('#masonry').onclick=e=>{const p=e.target.closest('.piece');if(!p)return;const a=list[+p.dataset.i];if(a.video&&a.link){window.open(a.link,'_blank','noopener');return}const imgs=list.filter(x=>!x.video);lbOpen(imgs.map(x=>({src:x.img,t:x.title,l:x.link})),imgs.indexOf(a))}}
+$('#filters').onclick=e=>{const b=e.target.closest('.fb');if(b){artCat=b.dataset.c;renderArt()}};renderArt();
+
+/* ---------- skills highlight ---------- */
+$('#skills').onclick=e=>{const s=e.target.closest('.skill');if(!s)return;const was=s.classList.contains('on');$$('.skill').forEach(x=>x.classList.remove('on'));
+ const tl=$('#tl');if(was){tl.classList.remove('filtering');$$('.job').forEach(j=>j.classList.remove('hit'));return}
+ s.classList.add('on');tl.classList.add('filtering');$$('.job').forEach(j=>j.classList.toggle('hit',j.dataset.t.split(' ').includes(s.dataset.k)))};
+
+/* ---------- contact ---------- */
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('mrubenlukman@gmail.com')}catch(e){}const t=$('#toast');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)};
+
+/* ---------- router ---------- */
+const ROUTES=['home','games','play','art','about','contact'];let prev='';
+function route(){let r=location.hash.replace('#/','')||'home';if(!ROUTES.includes(r))r='home';
+ if(prev==='play'&&r!=='play'&&window.pausePlay)pausePlay();
+ $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+r));$$('.nav a.l').forEach(a=>a.classList.toggle('on',a.dataset.r===r));
+ scrollTo(0,0);if(r==='play'&&window.initPlay){initPlay(window.playWant);window.playWant=undefined}prev=r;watch();fillStatement()}
+addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>
