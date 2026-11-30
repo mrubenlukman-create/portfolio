@@ -278,6 +278,10 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
 .app img{width:48px;height:48px;border-radius:12px;display:block}
 .app b{display:block;font-weight:600;line-height:1.2}.app small{display:block;color:var(--mut);font-size:12.5px;line-height:1.3}
 .statement{padding-top:72px}
+.who{display:flex;flex-direction:column;align-items:center;gap:4px;margin-bottom:34px;text-align:center}
+.who img{width:150px;height:150px;border-radius:50%;object-fit:cover;background:#fff;border:4px solid #fff;margin-bottom:10px;image-rendering:pixelated;box-shadow:0 12px 34px rgba(20,40,100,.2),0 0 0 3px var(--btn)}
+.who b{font:22px/1.2 var(--pix);color:var(--btn-d)}
+.who span{color:var(--mut);font-size:14px}
 .quote{padding-top:90px;padding-bottom:90px;text-align:center}
 .qscene{position:relative;display:flex;flex-direction:column;max-width:940px;margin:36px auto 0;padding:26px 26px 30px;border-radius:0;text-align:left;overflow:hidden;background:linear-gradient(180deg,rgba(47,95,224,.35),rgba(47,95,224,.15)),url(assets/sky-dither.png) center/cover no-repeat,#9fc0ff;image-rendering:pixelated;box-shadow:0 0 0 4px #2f5fe0,0 0 0 8px #1b3aa6,0 14px 0 8px rgba(27,58,166,.25)}
 .qchar{display:block;width:min(270px,62vw);height:auto;margin:0 0 -64px 6px;position:relative;z-index:1;image-rendering:pixelated;filter:drop-shadow(0 6px 0 rgba(27,58,166,.28))}
@@ -348,7 +352,7 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
     </div>
   </div>
 
-  <div class="wrap statement"><p id="statement">I design physics-puzzle levels, build the tools that make level work faster, and turn ideas into playable prototypes with AI. My work has shipped in live games on the App Store at Tripledot Studios, and I love making things players want to tap.</p></div>
+  <div class="wrap statement"><div class="who reveal"><img src="assets/about-me.jpg" alt="Pixel-art portrait of Ruben Lukman" width="150" height="150"><b>Ruben Lukman</b><span>Level designer · Tripledot Studios</span></div><p id="statement">I design physics-puzzle levels, build the tools that make level work faster, and turn ideas into playable prototypes with AI. My work has shipped in live games on the App Store at Tripledot Studios, and I love making things players want to tap.</p></div>
 
   <div class="home-more"><div class="wrap">
     <span class="eyebrow">At a glance</span>
