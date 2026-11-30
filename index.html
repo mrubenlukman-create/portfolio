@@ -278,6 +278,24 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
 .app img{width:48px;height:48px;border-radius:12px;display:block}
 .app b{display:block;font-weight:600;line-height:1.2}.app small{display:block;color:var(--mut);font-size:12.5px;line-height:1.3}
 .statement{padding-top:72px}
+.case-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:10px}
+.case-facts div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:var(--sh)}
+.case-facts span{display:block;font:13px/1 var(--pix);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.case-facts b{font-weight:600;line-height:1.35;color:var(--btn-d)}
+.case-p{max-width:760px;font-size:17px;line-height:1.7;color:var(--tx);margin:0}
+.case-code{max-width:760px;margin:20px 0 0;padding:20px 22px;background:#101a4a;color:#cfe0ff;border-radius:18px;font:13.5px/1.6 ui-monospace,Consolas,monospace;overflow-x:auto;box-shadow:0 0 0 3px var(--btn)}
+.case-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.case-steps .card{padding:22px}.case-steps .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--yel);color:#1b2a6b;font:16px/1 var(--pix);box-shadow:0 3px 0 var(--yel-d);margin-bottom:12px}
+.case-steps h3{margin:0 0 6px;font-size:20px}.case-steps p{margin:0;color:var(--mut);font-size:15px;line-height:1.55}
+.case-tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.case-tool img{width:100%;height:auto;border-radius:16px;display:block}
+.case-stats{margin-top:6px}
+.case-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:760px}
+.case-shots img{width:100%;height:auto;border-radius:18px;box-shadow:var(--sh);display:block}
+@media(max-width:900px){.case-facts,.case-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.case-tool{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.case-facts,.case-steps{grid-template-columns:minmax(0,1fr)}.case-shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stores{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}.ghead .stores .btn{margin-left:0}
+.qlink{display:inline-block;margin-top:12px;font:13px/1 var(--pix);letter-spacing:.06em;text-transform:uppercase;color:var(--btn);text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:3px}.qlink:hover{color:var(--btn-d)}
 .who{display:flex;flex-direction:column;align-items:center;gap:4px;margin-bottom:34px;text-align:center}
 .who img{width:150px;height:150px;border-radius:50%;object-fit:cover;background:#fff;border:4px solid #fff;margin-bottom:10px;image-rendering:pixelated;box-shadow:0 12px 34px rgba(20,40,100,.2),0 0 0 3px var(--btn)}
 .who b{font:22px/1.2 var(--pix);color:var(--btn-d)}
@@ -346,7 +364,7 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
   <div class="wrap strip reveal">
     <span class="strip-l">Shipped at Tripledot Studios</span>
     <div class="strip-r">
-      <a class="app" href="#/games"><img src="assets/appstore/angry-smash/icon.jpg" alt="" width="48" height="48"><span><b>Angry Smash</b><small>400+ levels · 323 approved</small></span></a>
+      <a class="app" href="#/games"><img src="assets/appstore/angry-smash/icon.jpg" alt="" width="48" height="48"><span><b>Angry Smash</b><small>400+ levels · 313 placed</small></span></a>
       <a class="app" href="#/games"><img src="assets/appstore/brick-smash/icon.jpg" alt="" width="48" height="48"><span><b>Brick Smash</b><small>158 levels reviewed · 11 created</small></span></a>
       <a class="app" href="#/games"><img src="assets/appstore/puzzle-solitaire/icon.jpg" alt="" width="48" height="48"><span><b>Puzzle Solitaire</b><small>583 AI videos · 582 QA approved</small></span></a>
     </div>
@@ -359,7 +377,7 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
     <h2>Numbers from <em>real, live games.</em></h2>
     <div class="stats">
       <div class="stat reveal"><b data-n="400" data-s="+">0</b><span>Angry Smash levels created &amp; updated</span></div>
-      <div class="stat reveal"><b data-n="323">0</b><span>approved for release, none flagged for redo</span></div>
+      <div class="stat reveal"><b data-n="313">0</b><span>placed in the publish order, none flagged for redo</span></div>
       <div class="stat reveal"><b data-n="158">0</b><span>Brick Smash levels playtested &amp; reviewed</span></div>
       <div class="stat reveal"><b data-n="583">0</b><span>AI videos for Puzzle Solitaire, 582 approved by QA</span></div>
     </div>
@@ -380,6 +398,7 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
         <figcaption class="qname">Regina Daraya</figcaption>
         <blockquote>I've had the pleasure of working closely with Ruben as fellow AI Artist on the same team. Ruben consistently sets a high bar for time efficiency and execution. One of the things I admire most about him is his ability to communicate clearly to the team. Beyond his strong individual contributions, he is a generous collaborator who is always willing to bounce ideas around or lend a hand when workloads peak. I couldn't ask for a better teammate.</blockquote>
         <p class="qrole">AI Artist at Tripledot Studios · LinkedIn recommendation, Nov 2026</p>
+        <a class="qlink" href="https://www.linkedin.com/in/reginadaraya/" target="_blank" rel="noopener">View on LinkedIn ↗</a>
         <span class="qnext" aria-hidden="true">▼</span>
       </div>
     </figure>
@@ -389,6 +408,7 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
         <figcaption class="qname">Gabrielle Lim</figcaption>
         <blockquote>It was really great working with Ruben. He is a dependable and supportive teammate who is always willing to help whenever someone needs it. He is also easy to communicate with and brings a positive attitude that makes working together more enjoyable. He was always open to sharing ideas, discussing problems, and helping the team find a way forward.<br><br>I would definitely recommend Ruben as someone who is reliable, supportive, and great to have on a team.</blockquote>
         <p class="qrole">AI Artist at Tripledot Studios · LinkedIn recommendation, Nov 2026</p>
+        <a class="qlink" href="https://www.linkedin.com/in/gabrielle-maryanne/" target="_blank" rel="noopener">View on LinkedIn ↗</a>
         <span class="qnext" aria-hidden="true">▼</span>
       </div>
     </figure>
@@ -414,7 +434,7 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
     <div class="card feat">
       <div><div class="em">🛠️</div><h3>Brick Smash level loader</h3>
         <p>A small desktop tool I built for testing levels faster. Paste a level's JSON, press Load, and it opens in the emulator, so you can test a level without needing a test phone. My team uses it to create and review Brick Smash levels, and it works for any game that stores its level data as JSON.</p>
-        <div class="chips" style="margin-top:16px"><span class="chip n">JSON → emulator</span><span class="chip">No test phone needed</span><span class="chip">Works with any JSON-level game</span></div></div>
+        <div class="chips" style="margin-top:16px"><span class="chip n">JSON → emulator</span><span class="chip">No test phone needed</span><span class="chip">Works with any JSON-level game</span></div><p style="margin-top:18px"><a class="btn p" href="#/case">Read the case study</a></p></div>
       <figure class="tool-fig">
         <video class="tool-video" muted loop playsinline preload="metadata" poster="assets/tools/level-loader-poster.jpg" width="960" height="764" aria-label="Screen recording of the Brick Smash level loader: level JSON is pasted, Load is pressed, and the level builds in the emulator">
           <source src="assets/tools/level-loader-demo.mp4" type="video/mp4"><source src="assets/tools/level-loader-demo.webm" type="video/webm">
@@ -426,6 +446,68 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
     <div class="card"><div class="em">🎈</div><h3>Pop Fest editor: draw &amp; paint</h3><p>I proposed and built manual draw &amp; paint in the level editor. Before, designers had to re-place an item to fix a wrong colour. I also created levels for the game.</p></div>
   </div>
   <p class="legal">Game names, icons and screenshots belong to Tripledot Studios Limited and are shown here to document my work on these titles. Numbers are from my own work records.</p>
+</div></section>
+
+<!-- ============ CASE STUDY ============ -->
+<section class="view" id="v-case"><header class="phead"><div class="wrap"><span class="eyebrow">Case study · Brick Smash</span><h2>From a level idea to <em>a tested level.</em></h2><p class="sub">How I design, load, playtest and tune physics-puzzle levels, and the tool I built to make that loop faster.</p></div></header><div class="wrap body case">
+
+  <div class="case-facts reveal">
+    <div><span>Role</span><b>Level Designer · Playtester · Tool Builder</b></div>
+    <div><span>Studio</span><b>Tripledot Studios</b></div>
+    <div><span>Game</span><b>Brick Smash, physics puzzle</b></div>
+    <div><span>My share</span><b>11 levels created · 158 levels reviewed</b></div>
+  </div>
+
+  <h3 class="sec-title">The problem</h3>
+  <p class="case-p">A physics-puzzle level is only good once you have played it. Every change to a level (a table nudged, a shot removed) has to be tested, and testing meant getting the level onto a device. That made each iteration slow, and it made it hard for the whole team to review levels quickly.</p>
+
+  <h3 class="sec-title">What a level is</h3>
+  <p class="case-p">In Brick Smash a level is data. One file describes the shot limit, the difficulty, which projectiles you get, and the stages. A stage holds the tables and the items on them, and each table has a position, rotation, size, height, tilt and optional movement. Because it is just data, I can design and adjust a level without touching the game build.</p>
+  <pre class="case-code" aria-label="Trimmed example of a level file">{
+  "name": "AI_Level_870",
+  "level_id": 870,
+  "shot_limit": 20,
+  "difficulty": 1,
+  "projectiles": { "cannon": { "count": 20, "enabled": true }, ... },
+  "stages": [{
+    "stage_id": 1,
+    "tables": [{ "pos": [0, 0, 20], "sx": 6, "sz": 2, "h": 2,
+                 "move_x": { "enabled": true, "min": 3, "max": -3, "duration": 16 } }],
+    "items": [ ... ]
+  }]
+}</pre>
+  <p class="legal" style="margin-top:8px">Trimmed example of the level format.</p>
+
+  <h3 class="sec-title">How I work a level</h3>
+  <div class="case-steps">
+    <div class="card reveal"><span class="n">1</span><h3>Design</h3><p>Lay out the stage: where the tables sit, what moves, how many shots the player gets, and how hard the level should be.</p></div>
+    <div class="card reveal"><span class="n">2</span><h3>Load</h3><p>Paste the level JSON into my loader tool and press Load. The level builds in the emulator in seconds, with no test phone needed.</p></div>
+    <div class="card reveal"><span class="n">3</span><h3>Playtest and rate</h3><p>Play it for real. For reviews I give a fun rating plus written feedback, which I did for 158 levels.</p></div>
+    <div class="card reveal"><span class="n">4</span><h3>Tune</h3><p>Adjust physics, difficulty and structure until shots feel fair and the destruction feels rewarding, then send it back for another pass.</p></div>
+  </div>
+
+  <h3 class="sec-title">The tool that closed the loop</h3>
+  <div class="card feat" style="grid-column:auto">
+    <div class="case-tool">
+      <div><h3>Brick Smash level loader</h3><p>A small desktop tool I built. Paste a level's JSON, press Load, and it opens in the emulator. The team uses it to create and review levels, and it works for any game that stores its levels as JSON.</p>
+      <div class="chips" style="margin-top:16px"><span class="chip n">JSON → emulator</span><span class="chip">No test phone needed</span></div>
+      <p style="margin-top:18px"><a class="btn s" href="#/games">See the demo clip</a></p></div>
+      <figure class="tool-fig"><img src="assets/tools/level-loader-poster.jpg" alt="The Brick Smash level loader next to the emulator" width="960" height="764" loading="lazy"></figure>
+    </div>
+  </div>
+
+  <h3 class="sec-title">Result</h3>
+  <div class="stats case-stats">
+    <div class="stat reveal"><b data-n="11">0</b><span>Brick Smash levels created</span></div>
+    <div class="stat reveal"><b data-n="158">0</b><span>levels playtested and reviewed</span></div>
+    <div class="stat reveal"><b data-n="400" data-s="+">0</b><span>Angry Smash levels, 11 mechanics</span></div>
+    <div class="stat reveal"><b data-n="313">0</b><span>placed in the publish order, none flagged for redo</span></div>
+  </div>
+
+  <h3 class="sec-title">In the game</h3>
+  <div class="case-shots"><img src="assets/appstore/brick-smash/2.jpg" alt="Brick Smash screenshot" loading="lazy"><img src="assets/appstore/brick-smash/4.jpg" alt="Brick Smash screenshot" loading="lazy"><img src="assets/appstore/brick-smash/6.jpg" alt="Brick Smash screenshot" loading="lazy"></div>
+  <p class="case-p" style="margin-top:26px"><a class="btn p" href="#/play">Play my prototypes</a> <a class="btn s" href="#/contact">Get in touch</a></p>
+  <p class="legal">Game names and screenshots belong to Tripledot Studios Limited and are shown to document my work.</p>
 </div></section>
 
 <!-- ============ PLAY ============ -->
@@ -461,7 +543,7 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
       <p style="margin:0 0 28px"><a class="btn p" target="_blank" rel="noopener" href="assets/CV-Muhammad-Ruben-Lukman-2026.pdf">Download my CV ↓</a></p>
       <div class="tl" id="tl">
         <div class="job" data-t="level game ai tools"><h3>AI Artist / Level Designer</h3><div class="co">Tripledot Studios</div><div class="meta">Mar 2026 – present · Jakarta · Hybrid · Contract</div>
-          <ul><li>400+ Angry Smash levels across 11 mechanics (glass, ice, TNT, propeller, multi-table and more): 323 approved for release.</li>
+          <ul><li>400+ Angry Smash levels across 11 mechanics (glass, ice, TNT, propeller, multi-table and more): 313 placed in the publish order.</li>
           <li>Brick Smash: physics tuning, playtesting and reviews of 158 levels, plus 11 levels created.</li>
           <li>Pop Fest levels, a level-editor draw &amp; paint feature, and team tools (level JSON tool, auto-play testing kit).</li>
           <li>AI visuals and 583 AI videos (Scenario) for Puzzle Solitaire: 582 approved by QA.</li></ul></div>
@@ -508,7 +590,7 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
 <footer class="foot">
   <div class="wrap foot-in">
     <div class="foot-brand"><b>Ruben Lukman</b><span>AI Artist · Level Designer · Jakarta, Indonesia</span></div>
-    <nav class="foot-links" aria-label="Footer"><a href="#/home">Home</a><a href="#/games">Shipped</a><a href="#/play">Play</a><a href="#/art">Art</a><a href="#/about">About</a><a href="#/contact">Contact</a></nav>
+    <nav class="foot-links" aria-label="Footer"><a href="#/home">Home</a><a href="#/games">Shipped</a><a href="#/case">Case study</a><a href="#/play">Play</a><a href="#/art">Art</a><a href="#/about">About</a><a href="#/contact">Contact</a></nav>
     <a class="btn p" href="#/contact">Get in touch</a>
   </div>
   <small>© 2026 Muhammad Ruben Lukman</small>
@@ -524,19 +606,19 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* ---------- app store data ---------- */
 const GAMES={
- angry:{el:'g-angry',slug:'angry-smash',n:7,name:'Angry Smash',full:'Angry Smash – Physics Puzzle',url:'https://apps.apple.com/us/app/angry-smash-physics-puzzle/id6785384304',
-  role:'Level Designer',chips:[['400+','levels'],['323','approved'],['11','mechanics']],tags:['Physics puzzle','Cannon','Destruction'],
-  pts:['Created and updated 400+ levels across 11 mechanics: glass, ice, TNT, propeller, multi-table and more.','323 levels approved for release and 313 placed in the publish order, with none flagged for redo.','Tuned level difficulty and structure so shots feel fair and destruction feels rewarding.']},
- brick:{el:'g-brick',slug:'brick-smash',n:8,name:'Brick Smash',full:'Brick Smash – Puzzle Game',url:'https://apps.apple.com/us/app/brick-smash-puzzle-game/id6823085361',
+ angry:{el:'g-angry',slug:'angry-smash',n:7,name:'Angry Smash',full:'Angry Smash – Physics Puzzle',url:'https://apps.apple.com/us/app/angry-smash-physics-puzzle/id6785384304',play:'https://play.google.com/store/apps/details?id=com.tripledot.angrysmash',
+  role:'Level Designer',chips:[['400+','levels'],['313','placed'],['11','mechanics']],tags:['Physics puzzle','Cannon','Destruction'],
+  pts:['Created and updated 400+ levels across 11 mechanics: glass, ice, TNT, propeller, multi-table and more.','313 levels placed in the publish order, with none flagged for redo.','Tuned level difficulty and structure so shots feel fair and destruction feels rewarding.']},
+ brick:{el:'g-brick',slug:'brick-smash',n:8,name:'Brick Smash',full:'Brick Smash – Puzzle Game',url:'https://apps.apple.com/us/app/brick-smash-puzzle-game/id6823085361',play:'https://play.google.com/store/apps/details?id=com.tripledot.bricksmash',
   role:'Level Designer · Playtester · Tool Builder',chips:[['158','levels reviewed'],['11','levels created']],tags:['Physics puzzle','Toy bricks','Cannon'],
   pts:['Tuned physics, playtested and reviewed levels: fun ratings plus written feedback on 158 levels.','Created 11 levels myself.','Built a Brick Smash level JSON tool and an auto-play testing kit that speed up level creation and review for the team.']},
- puzzle:{el:'g-puzzle',slug:'puzzle-solitaire',n:5,name:'Puzzle Solitaire',full:'Puzzle Solitaire',url:'https://apps.apple.com/us/app/puzzle-solitaire/id6757487581',
+ puzzle:{el:'g-puzzle',slug:'puzzle-solitaire',n:5,name:'Puzzle Solitaire',full:'Puzzle Solitaire',url:'https://apps.apple.com/us/app/puzzle-solitaire/id6757487581',play:'https://play.google.com/store/apps/details?id=com.tripledot.jigsawsolitaire',
   role:'AI Artist',chips:[['583','AI videos'],['582','QA approved'],['543','QA verified']],tags:['Solitaire','Picture puzzle','Card game'],
   pts:['Created visual assets for the game as an AI artist.','Generated 583 AI videos with Scenario: 582 approved by QA review, 543 QA verified.']}
 };
 Object.values(GAMES).forEach(g=>{
  const imgs=Array.from({length:g.n},(_,i)=>`assets/appstore/${g.slug}/${i+1}.jpg`);g.imgs=imgs;
- $('#'+g.el).innerHTML=`<div class="ghead"><img src="assets/appstore/${g.slug}/icon.jpg" alt="${g.name} icon"><div><h3>${g.name}</h3><div class="by">Tripledot Studios · My role: ${g.role}</div></div><a class="btn s" target="_blank" rel="noopener" href="${g.url}">View on App Store ↗</a></div>
+ $('#'+g.el).innerHTML=`<div class="ghead"><img src="assets/appstore/${g.slug}/icon.jpg" alt="${g.name} icon"><div><h3>${g.name}</h3><div class="by">Tripledot Studios · My role: ${g.role}</div></div><div class="stores"><a class="btn s" target="_blank" rel="noopener" href="${g.url}">App Store ↗</a><a class="btn s" target="_blank" rel="noopener" href="${g.play}">Google Play ↗</a></div></div>
  <div class="gcols"><div class="gtext"><ul>${g.pts.map(p=>`<li>${p}</li>`).join('')}</ul><div class="chips">${g.chips.map(c=>`<span class="chip n">${c[0]} ${c[1]}</span>`).join('')}${g.tags.map(t=>`<span class="chip">${t}</span>`).join('')}</div></div>
  <div class="gshots"><div class="shots">${imgs.map((s,i)=>`<img src="${s}" loading="lazy" alt="${g.name} screenshot ${i+1}" data-g="${g.el}" data-i="${i}" draggable="false">`).join('')}</div><div class="cap">App Store screenshots · tap to zoom</div></div></div>`;
 });
@@ -670,10 +752,10 @@ $('#skills').onclick=e=>{const s=e.target.closest('.skill');if(!s)return;const w
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('mrubenlukman@gmail.com')}catch(e){}const t=$('#toast');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)};
 
 /* ---------- router ---------- */
-const ROUTES=['home','games','play','art','about','contact'];let prev='';
+const ROUTES=['home','games','case','play','art','about','contact'];let prev='';
 function route(){let r=location.hash.replace('#/','')||'home';if(!ROUTES.includes(r))r='home';
  if(prev==='play'&&r!=='play'&&window.pausePlay)pausePlay();
- $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+r));$$('.nav a.l').forEach(a=>a.classList.toggle('on',a.dataset.r===r));
+ $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+r));$$('.nav a.l').forEach(a=>a.classList.toggle('on',a.dataset.r===(r==='case'?'games':r)));
  scrollTo(0,0);if(r==='play'&&window.initPlay){initPlay(window.playWant);window.playWant=undefined}prev=r;watch();fillStatement()}
 addEventListener('hashchange',route);route();
 })();
