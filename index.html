@@ -275,18 +275,17 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
 .app b{display:block;font-weight:600;line-height:1.2}.app small{display:block;color:var(--mut);font-size:12.5px;line-height:1.3}
 .statement{padding-top:72px}
 .quote{padding-top:90px;padding-bottom:90px;text-align:center}
-.qcard{position:relative;display:flex;gap:26px;align-items:flex-start;max-width:940px;margin:44px auto 0;padding:34px 40px 36px 30px;background:#fff;color:#1b3aa6;border-radius:0;text-align:left;box-shadow:0 -4px 0 0 #2f5fe0,0 4px 0 0 #2f5fe0,-4px 0 0 0 #2f5fe0,4px 0 0 0 #2f5fe0,0 -8px 0 0 #1b3aa6,0 8px 0 0 #1b3aa6,-8px 0 0 0 #1b3aa6,8px 0 0 0 #1b3aa6,0 14px 0 0 rgba(27,58,166,.25)}
-.qcard:after{content:'';position:absolute;inset:6px;border:2px solid #dbe4fb;pointer-events:none}
-.qname{position:absolute;top:-30px;left:26px;padding:8px 16px 6px;background:var(--yel);color:#1b2a6b;font:20px/1 var(--pix);letter-spacing:.03em;box-shadow:0 -4px 0 0 #2f5fe0,-4px 0 0 0 #2f5fe0,4px 0 0 0 #2f5fe0,0 -8px 0 0 #1b3aa6,-8px 0 0 0 #1b3aa6,8px 0 0 0 #1b3aa6}
-.qface{flex:none;padding:4px;background:#fff;box-shadow:0 0 0 4px #2f5fe0}
-.qface img{display:block;width:150px;height:150px;image-rendering:pixelated;background:#fff}
-.qbody{min-width:0}
-.qcard blockquote{margin:0;font:500 clamp(16px,1.6vw,18px)/1.7 Inter,system-ui,sans-serif;color:#1b3aa6}
+.qscene{position:relative;display:flex;flex-direction:column;max-width:940px;margin:36px auto 0;padding:26px 26px 30px;border-radius:0;text-align:left;overflow:hidden;background:linear-gradient(180deg,rgba(47,95,224,.35),rgba(47,95,224,.15)),url(assets/sky-dither.png) center/cover no-repeat,#9fc0ff;image-rendering:pixelated;box-shadow:0 0 0 4px #2f5fe0,0 0 0 8px #1b3aa6,0 14px 0 8px rgba(27,58,166,.25)}
+.qchar{display:block;width:min(270px,62vw);height:auto;margin:0 0 -64px 6px;position:relative;z-index:1;image-rendering:pixelated;filter:drop-shadow(0 6px 0 rgba(27,58,166,.28))}
+.qbox{position:relative;z-index:2;margin-top:0;padding:40px 40px 34px;background:#fff;color:#1b3aa6;box-shadow:0 -4px 0 0 #2f5fe0,0 4px 0 0 #2f5fe0,-4px 0 0 0 #2f5fe0,4px 0 0 0 #2f5fe0,0 -8px 0 0 #1b3aa6,0 8px 0 0 #1b3aa6,-8px 0 0 0 #1b3aa6,8px 0 0 0 #1b3aa6;margin-left:8px;margin-right:8px}
+.qbox:after{content:'';position:absolute;inset:6px;border:2px solid #dbe4fb;pointer-events:none}
+.qname{position:absolute;top:-26px;left:26px;z-index:3;padding:8px 16px 6px;background:var(--yel);color:#1b2a6b;font:20px/1 var(--pix);letter-spacing:.03em;box-shadow:0 -4px 0 0 #2f5fe0,-4px 0 0 0 #2f5fe0,4px 0 0 0 #2f5fe0,0 -8px 0 0 #1b3aa6,-8px 0 0 0 #1b3aa6,8px 0 0 0 #1b3aa6}
+.qbox blockquote{margin:0;font:500 clamp(16px,1.6vw,18px)/1.7 Inter,system-ui,sans-serif;color:#1b3aa6}
 .qrole{margin:16px 0 0;font:13px/1.4 var(--pix);letter-spacing:.06em;text-transform:uppercase;color:#2f5fe0}
-.qnext{position:absolute;right:20px;bottom:12px;color:#2f5fe0;font:16px/1 var(--pix);animation:qb 1s steps(2) infinite}
+.qnext{position:absolute;right:22px;bottom:14px;color:#2f5fe0;font:16px/1 var(--pix);animation:qb 1s steps(2) infinite}
 @keyframes qb{50%{transform:translateY(5px)}}
 @media(prefers-reduced-motion:reduce){.qnext{animation:none}}
-@media(max-width:700px){.qcard{flex-direction:column;gap:18px;padding:30px 22px 40px}.qface img{width:120px;height:120px}}
+@media(max-width:700px){.qscene{padding:18px 14px 24px}.qbox{padding:36px 22px 40px;margin-left:4px;margin-right:4px}.qchar{margin-bottom:-52px}}
 .foot{position:relative;margin:48px 12px 12px;padding:56px 0 24px;border-radius:30px;overflow:hidden;color:#fff;background:linear-gradient(180deg,rgba(33,84,206,.9),rgba(33,84,206,.82)),url(assets/sky-dither.png) center/cover no-repeat,#3169d4;image-rendering:pixelated}
 .foot-in{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}
 .foot-brand b{display:block;font:600 28px/1.1 var(--pix);letter-spacing:.01em}
@@ -358,14 +357,14 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
 
   <section class="wrap quote reveal" aria-label="Recommendation">
     <span class="eyebrow">What teammates say</span>
-    <figure class="qcard">
-      <figcaption class="qname">Regina Daraya</figcaption>
-      <div class="qface"><img src="assets/regina.jpg" alt="Pixel-art portrait of Regina Daraya" width="150" height="150"></div>
-      <div class="qbody">
+    <figure class="qscene">
+      <img class="qchar" src="assets/regina.png" alt="Pixel-art portrait of Regina Daraya" width="270" height="270">
+      <div class="qbox">
+        <figcaption class="qname">Regina Daraya</figcaption>
         <blockquote>I've had the pleasure of working closely with Ruben as fellow AI Artist on the same team. Ruben consistently sets a high bar for time efficiency and execution. One of the things I admire most about him is his ability to communicate clearly to the team. Beyond his strong individual contributions, he is a generous collaborator who is always willing to bounce ideas around or lend a hand when workloads peak. I couldn't ask for a better teammate.</blockquote>
         <p class="qrole">AI Artist at Tripledot Studios · LinkedIn recommendation, Nov 2026</p>
+        <span class="qnext" aria-hidden="true">▼</span>
       </div>
-      <span class="qnext" aria-hidden="true">▼</span>
     </figure>
   </section>
 
