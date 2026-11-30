@@ -772,12 +772,12 @@ var n=document.querySelector('.qn');if(n)n.addEventListener('click',function(){s
 sc.forEach(function(s){s.addEventListener('click',function(e){if(e.target.closest('.qbox'))show(cur+1)})});})();
 </script>
 <script>
-(function(){var btn=document.getElementById('bgm'),lab=btn.querySelector('span'),yt=null,ready=false,want=true,VOL=18,gest=false;
+(function(){var btn=document.getElementById('bgm'),lab=btn.querySelector('span'),yt=null,ready=false,want=true,VOL=18,gest=false,hold=false;
 try{if(sessionStorage.getItem('bgm')==='off')want=false}catch(e){}
-function ui(){window.__sfxOn=want;btn.classList.toggle('on',want);btn.setAttribute('aria-pressed',want);lab.textContent=want?'Music on':'Music off'}
+function ui(){window.__sfxOn=want&&!hold;btn.classList.toggle('on',want&&!hold);btn.setAttribute('aria-pressed',want);lab.textContent=hold&&want?'Music paused':(want?'Music on':'Music off')}
 function save(){try{sessionStorage.setItem('bgm',want?'on':'off')}catch(e){}}
 function playing(){return ready&&yt.getPlayerState&&yt.getPlayerState()===1}
-function go(){if(ready&&want){yt.setVolume(VOL);yt.playVideo()}}
+function go(){if(ready&&want&&!hold){yt.setVolume(VOL);yt.playVideo()}}
 function mk(){yt=new YT.Player('bgmplayer',{width:'1',height:'1',videoId:'PCj6VaaZKuI',playerVars:{playsinline:1,controls:0,disablekb:1,loop:1,playlist:'PCj6VaaZKuI',rel:0,modestbranding:1},events:{onReady:function(){ready=true;yt.setVolume(VOL);if(want)yt.playVideo()},onError:function(){want=false;ui();lab.textContent='Music unavailable'}}})}
 var s=document.createElement('script');window.onYouTubeIframeAPIReady=mk;s.src='https://www.youtube.com/iframe_api';s.onerror=function(){want=false;ui();lab.textContent='Music unavailable'};document.head.appendChild(s);
 ui();
@@ -785,7 +785,9 @@ ui();
 function first(e){if(gest)return;gest=true;['pointerdown','keydown','touchend'].forEach(function(t){removeEventListener(t,first,true)});if(e.target&&e.target.closest&&e.target.closest('#bgm'))return;go()}
 ['pointerdown','keydown','touchend'].forEach(function(t){addEventListener(t,first,true)});
 btn.addEventListener('click',function(){if(want&&ready&&!playing()){go();return}want=!want;save();ui();if(want)go();else if(ready)yt.pauseVideo()});
-document.addEventListener('visibilitychange',function(){if(!ready)return;if(document.hidden)yt.pauseVideo();else if(want&&gest)yt.playVideo()});
+/* a playable prototype is running: pause the music, resume when the visitor leaves it */
+addEventListener('playable',function(e){hold=!!e.detail;ui();if(ready){if(hold)yt.pauseVideo();else go()}});
+document.addEventListener('visibilitychange',function(){if(!ready)return;if(document.hidden)yt.pauseVideo();else if(want&&gest&&!hold)yt.playVideo()});
 })();
 </script>
 <script>

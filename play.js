@@ -166,7 +166,8 @@ const fr=document.getElementById('fr');
 /* render prototypes at a real phone size (390x800) and scale to the frame */
 function fit(){if(fr.hidden)return;const w=cv.parentElement.clientWidth||352;fr.style.width='390px';fr.style.height='800px';fr.style.transformOrigin='0 0';fr.style.transform='scale('+(w/390)+')'}
 addEventListener('resize',fit);
-function start(i){idx=i;endEl.classList.remove('show');const g=GAMES[i];
+const say=on=>dispatchEvent(new CustomEvent('playable',{detail:on}));
+function start(i){say(false);idx=i;endEl.classList.remove('show');const g=GAMES[i];
   document.querySelectorAll('.tab').forEach((b,j)=>b.classList.toggle('on',j===i));
   const scr=cv.parentElement;
   const ph=document.getElementById('ph'),phB=document.getElementById('phB'),phS=document.getElementById('phS');
@@ -177,7 +178,7 @@ function start(i){idx=i;endEl.classList.remove('show');const g=GAMES[i];
     ph.hidden=false;document.getElementById('phT').textContent=g.name;document.getElementById('phK').textContent=g.kind;
     phB.hidden=false;phB.disabled=false;phS.textContent=g.heavy?'Large game: about 10 seconds to load the first time':'Loads when you tap';
     document.getElementById('phF').href=g.src;
-    phB.onclick=()=>{phB.disabled=true;phB.hidden=true;let sec=0;const label=()=>'Loading '+g.name+'… '+sec+'s'+(g.heavy?' · large game, about 10–20s':'');phS.textContent=label();
+    phB.onclick=()=>{say(true);phB.disabled=true;phB.hidden=true;let sec=0;const label=()=>'Loading '+g.name+'… '+sec+'s'+(g.heavy?' · large game, about 10–20s':'');phS.textContent=label();
       const iv=setInterval(()=>{if(ph.hidden||idx!==i){clearInterval(iv);return}sec++;phS.textContent=label();if(sec===30)phS.innerHTML='Still loading… try <a href="'+g.src+'" target="_blank" rel="noopener" style="color:#b6ff3c">full screen</a>'},1000);
       fr.onload=()=>{clearInterval(iv);ph.hidden=true;fr.hidden=false;fit()};
       fr.hidden=false;fit();fr.src=g.src}}
@@ -200,5 +201,5 @@ cv.addEventListener('pointerup',()=>game&&game.up());
 cv.addEventListener('pointercancel',()=>game&&game.up());
 function loop(now){const dt=Math.min(.033,(now-last)/1000);last=now;ctx.setTransform(dpr,0,0,dpr,0,0);
   if(game){game.update(dt);game.draw()}requestAnimationFrame(loop)}
-let inited=false;window.initPlay=(name)=>{const k=name?GAMES.findIndex(g=>g.name===name):-1;if(inited){start(k>=0?k:idx)}else{inited=true;start(k>=0?k:0);requestAnimationFrame(loop)}if(k>=0)setTimeout(phoneIntoView,450)};window.pausePlay=()=>{fr.removeAttribute('src')};
+let inited=false;window.initPlay=(name)=>{const k=name?GAMES.findIndex(g=>g.name===name):-1;if(inited){start(k>=0?k:idx)}else{inited=true;start(k>=0?k:0);requestAnimationFrame(loop)}if(k>=0)setTimeout(phoneIntoView,450)};window.pausePlay=()=>{fr.removeAttribute('src');say(false)};
 })();
