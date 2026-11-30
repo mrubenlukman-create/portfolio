@@ -283,6 +283,12 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
 .qbox blockquote{margin:0;font:500 clamp(16px,1.6vw,18px)/1.7 Inter,system-ui,sans-serif;color:#1b3aa6}
 .qrole{margin:16px 0 0;font:13px/1.4 var(--pix);letter-spacing:.06em;text-transform:uppercase;color:#2f5fe0}
 .qnext{position:absolute;right:22px;bottom:14px;color:#2f5fe0;font:16px/1 var(--pix);animation:qb 1s steps(2) infinite}
+.qscene{display:none}.qscene.on{display:flex}
+.qctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.qb{font:16px/1 var(--pix);padding:12px 20px 10px;border:0;background:#fff;color:var(--btn-d);cursor:pointer;box-shadow:0 0 0 3px var(--btn),0 5px 0 3px var(--btn-d)}
+.qb.on{background:var(--yel);color:#1b2a6b}
+.qb:hover{transform:translateY(-2px)}
+.qb:focus-visible{outline:3px solid var(--yel-d);outline-offset:4px}
 @keyframes qb{50%{transform:translateY(5px)}}
 @media(prefers-reduced-motion:reduce){.qnext{animation:none}}
 @media(max-width:700px){.qscene{padding:18px 14px 24px}.qbox{padding:36px 22px 40px;margin-left:4px;margin-right:4px}.qchar{margin-bottom:-52px}}
@@ -357,7 +363,8 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
 
   <section class="wrap quote reveal" aria-label="Recommendation">
     <span class="eyebrow">What teammates say</span>
-    <figure class="qscene">
+    <div class="qwrap">
+    <figure class="qscene on" data-q="0">
       <img class="qchar" src="assets/regina.png" alt="Pixel-art portrait of Regina Daraya" width="270" height="270">
       <div class="qbox">
         <figcaption class="qname">Regina Daraya</figcaption>
@@ -366,6 +373,17 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
         <span class="qnext" aria-hidden="true">▼</span>
       </div>
     </figure>
+    <figure class="qscene" data-q="1">
+      <img class="qchar" src="assets/gabrielle.png" alt="Pixel-art portrait of Gabrielle Maryanne Lim" width="270" height="225">
+      <div class="qbox">
+        <figcaption class="qname">Gabrielle Lim</figcaption>
+        <blockquote>It was really great working with Ruben. He is a dependable and supportive teammate who is always willing to help whenever someone needs it. He is also easy to communicate with and brings a positive attitude that makes working together more enjoyable. He was always open to sharing ideas, discussing problems, and helping the team find a way forward.<br><br>I would definitely recommend Ruben as someone who is reliable, supportive, and great to have on a team.</blockquote>
+        <p class="qrole">AI Artist at Tripledot Studios · LinkedIn recommendation, Nov 2026</p>
+        <span class="qnext" aria-hidden="true">▼</span>
+      </div>
+    </figure>
+    <div class="qctl" role="tablist" aria-label="Recommendations"><button type="button" class="qb on" data-i="0" role="tab" aria-selected="true">Regina</button><button type="button" class="qb" data-i="1" role="tab" aria-selected="false">Gabrielle</button><button type="button" class="qb qn" aria-label="Next recommendation">Next ▶</button></div>
+    </div>
   </section>
 
   <div class="skybox">
@@ -649,6 +667,13 @@ function route(){let r=location.hash.replace('#/','')||'home';if(!ROUTES.include
  scrollTo(0,0);if(r==='play'&&window.initPlay){initPlay(window.playWant);window.playWant=undefined}prev=r;watch();fillStatement()}
 addEventListener('hashchange',route);route();
 })();
+</script>
+<script>
+(function(){var sc=document.querySelectorAll('.qscene'),bs=document.querySelectorAll('.qb[data-i]'),cur=0;
+function show(i){cur=(i+sc.length)%sc.length;sc.forEach(function(s,k){s.classList.toggle('on',k===cur)});bs.forEach(function(b,k){b.classList.toggle('on',k===cur);b.setAttribute('aria-selected',k===cur)})}
+bs.forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.i)})});
+var n=document.querySelector('.qn');if(n)n.addEventListener('click',function(){show(cur+1)});
+sc.forEach(function(s){s.addEventListener('click',function(e){if(e.target.closest('.qbox'))show(cur+1)})});})();
 </script>
 </body>
 </html>
