@@ -234,6 +234,13 @@ footer{text-align:center;font-size:13px;color:var(--mut);padding:30px 20px 100px
 .lb .x:hover,.lb .nv:hover{background:#fff;color:var(--ink)}
 .lb .ct{color:#b8bdd4;font-size:14px}
 .lb .lbl{padding:9px 20px;font-size:14px;margin-top:2px}.lb .lbl[hidden]{display:none}
+.bgm{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:8px;font:15px/1 var(--pix);letter-spacing:.01em;padding:12px 18px 10px;border:0;border-radius:99px;background:#fff;color:var(--btn-d);cursor:pointer;box-shadow:0 0 0 3px var(--btn),0 5px 0 3px var(--btn-d)}
+.bgm:hover{transform:translateY(-2px)}.bgm:focus-visible{outline:3px solid var(--yel-d);outline-offset:4px}
+.bgm.on{background:var(--yel);color:#1b2a6b}
+.bgm i{font-style:normal;display:inline-block}.bgm.on i{animation:bgmb .8s steps(2) infinite}@keyframes bgmb{50%{transform:translateY(-3px)}}
+#bgmplayer{position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+@media(max-width:760px){.bgm{right:12px;bottom:84px;padding:10px 14px 8px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.bgm.on i{animation:none}}
 .toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--btn);color:#fff;box-shadow:0 4px 0 var(--btn-d);padding:11px 22px;border-radius:99px;font-weight:500;opacity:0;pointer-events:none;transition:.3s;z-index:120}
 .toast.on{opacity:1;transform:translateX(-50%)}
 @media(max-width:900px){.stats,.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.phone{position:static;max-width:380px}.gtext,.about,.demo,.tools{grid-template-columns:minmax(0,1fr)}.game{padding:22px}.shots img{height:300px}.ghead .btn{margin-left:0}.flow{grid-template-columns:repeat(2,1fr)}.sticky{position:static}}
@@ -586,6 +593,8 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
 
 <div class="lb" id="lb"><button class="x" aria-label="Close">✕</button><button class="nv pv" aria-label="Previous">‹</button><img id="lbi" alt=""><button class="nv nx" aria-label="Next">›</button><div class="ct" id="lbc"></div><a class="btn s lbl" id="lbl" target="_blank" rel="noopener" hidden>View original ↗</a></div>
 <div class="toast" id="toast">Email copied</div>
+<button type="button" class="bgm" id="bgm" aria-pressed="false" title="Background music: Dreaming Pixels by HamRane (YouTube, no copyright)"><i>♪</i><span>Music off</span></button>
+<div id="bgmplayer" aria-hidden="true"></div>
 
 <script src="art-data.js"></script>
 <script src="play.js"></script>
@@ -754,6 +763,15 @@ function show(i){cur=(i+sc.length)%sc.length;sc.forEach(function(s,k){s.classLis
 bs.forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.i)})});
 var n=document.querySelector('.qn');if(n)n.addEventListener('click',function(){show(cur+1)});
 sc.forEach(function(s){s.addEventListener('click',function(e){if(e.target.closest('.qbox'))show(cur+1)})});})();
+</script>
+<script>
+(function(){var btn=document.getElementById('bgm'),lab=btn.querySelector('span'),yt=null,ready=false,want=false,loading=false,VOL=18;
+function ui(){btn.classList.toggle('on',want);btn.setAttribute('aria-pressed',want);lab.textContent=want?'Music on':'Music off'}
+function mk(){yt=new YT.Player('bgmplayer',{width:'1',height:'1',videoId:'PCj6VaaZKuI',playerVars:{playsinline:1,controls:0,disablekb:1,loop:1,playlist:'PCj6VaaZKuI',rel:0,modestbranding:1},events:{onReady:function(){ready=true;yt.setVolume(VOL);if(want)yt.playVideo()},onError:function(){want=false;ui();lab.textContent='Music unavailable'}}})}
+function load(){if(loading)return;loading=true;window.onYouTubeIframeAPIReady=mk;var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=function(){loading=false;want=false;ui();lab.textContent='Music unavailable'};document.head.appendChild(s)}
+btn.addEventListener('click',function(){want=!want;ui();if(want){if(!yt&&!loading)load();else if(ready){yt.setVolume(VOL);yt.playVideo()}}else if(ready){yt.pauseVideo()}});
+document.addEventListener('visibilitychange',function(){if(!ready)return;if(document.hidden)yt.pauseVideo();else if(want)yt.playVideo()});
+})();
 </script>
 </body>
 </html>
