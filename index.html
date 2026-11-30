@@ -785,20 +785,21 @@ document.addEventListener('visibilitychange',function(){if(!ready)return;if(docu
 (function(){
 var scenes=[].slice.call(document.querySelectorAll('.qscene'));if(!scenes.length)return;
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,ctx=null,SPEED=20;
-var PITCH={0:880,1:1040}; /* both voices are high-pitched */
+/* two different high-pitched voices: Regina is a bright square blip, Gabrielle a higher, softer triangle chirp */
+var VOICE={0:{f:880,type:'square',bend:1.12,vol:.03,len:.07},1:{f:1380,type:'triangle',bend:1.3,vol:.06,len:.09}};
 function ac(){if(!ctx){try{ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){ctx=false}}return ctx}
-function blip(f){
+function blip(v,n){
   if(window.__sfxOn===false)return;
   var c=ac();if(!c)return;
   if(c.state==='suspended'){c.resume();if(c.state!=='running')return}
-  var t=c.currentTime,o=c.createOscillator(),g=c.createGain();
-  o.type='square';
-  o.frequency.setValueAtTime(f*(.9+Math.random()*.25),t);
-  o.frequency.exponentialRampToValueAtTime(f*1.12,t+.05);
+  var f=v.f*(v.type==='triangle'&&n%4===0?1.12:1);var t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+  o.type=v.type;
+  o.frequency.setValueAtTime(f*(.92+Math.random()*.16),t);
+  o.frequency.exponentialRampToValueAtTime(f*v.bend,t+.05);
   g.gain.setValueAtTime(.0001,t);
-  g.gain.exponentialRampToValueAtTime(.03,t+.006);
-  g.gain.exponentialRampToValueAtTime(.0001,t+.07);
-  o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.08);
+  g.gain.exponentialRampToValueAtTime(v.vol,t+.006);
+  g.gain.exponentialRampToValueAtTime(.0001,t+v.len);
+  o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+v.len+.02);
 }
 scenes.forEach(function(s,i){
   var q=s.querySelector('blockquote');
@@ -816,7 +817,7 @@ function type(s){
     n++;
     q.innerHTML=txt.slice(0,n).replace(/\n/g,'<br>');
     var ch=txt.charAt(n-1);
-    if(ch!==' '&&ch!=='\n'&&n%2===0)blip(PITCH[s._i]);
+    if(ch!==' '&&ch!=='\n'&&n%2===0)blip(VOICE[s._i],n);
     if(n>=txt.length){finish(s);return}
     s._timer=setTimeout(step,/[.,!?]/.test(ch)?SPEED*6:SPEED);
   }
