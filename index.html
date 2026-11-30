@@ -315,6 +315,13 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
 .qname{position:absolute;top:-26px;left:26px;z-index:3;padding:8px 16px 6px;background:var(--yel);color:#1b2a6b;font:20px/1 var(--pix);letter-spacing:.03em;box-shadow:0 -4px 0 0 #2f5fe0,-4px 0 0 0 #2f5fe0,4px 0 0 0 #2f5fe0,0 -8px 0 0 #1b3aa6,-8px 0 0 0 #1b3aa6,8px 0 0 0 #1b3aa6}
 .qbox blockquote{margin:0;font:500 clamp(16px,1.6vw,18px)/1.7 Inter,system-ui,sans-serif;color:#1b3aa6}
 .qrole{margin:16px 0 0;font:13px/1.4 var(--pix);letter-spacing:.06em;text-transform:uppercase;color:#2f5fe0}
+.qscene.talking .qchar{animation:qtalk .26s steps(2,jump-none) infinite}
+.qscene.talking:nth-of-type(2) .qchar,.qscene[data-q="1"].talking .qchar{animation:qtalk2 .34s steps(3,jump-none) infinite}
+.qscene.talking .qname{animation:qname .5s steps(2,jump-none) infinite}
+.qscene.talking .qnext{visibility:hidden}
+@keyframes qtalk{0%{transform:translateY(0) scaleY(1)}100%{transform:translateY(-8px) scaleY(1.02)}}
+@keyframes qtalk2{0%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-6px) rotate(0)}100%{transform:translateY(0) rotate(1.5deg)}}
+@keyframes qname{0%{transform:translateY(0)}100%{transform:translateY(-2px)}}
 .qnext{position:absolute;right:22px;bottom:14px;color:#2f5fe0;font:16px/1 var(--pix);animation:qb 1s steps(2) infinite}
 .qscene{display:none}.qscene.on{display:flex}
 .qctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px}
@@ -323,7 +330,7 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
 .qb:hover{transform:translateY(-2px)}
 .qb:focus-visible{outline:3px solid var(--yel-d);outline-offset:4px}
 @keyframes qb{50%{transform:translateY(5px)}}
-@media(prefers-reduced-motion:reduce){.qnext{animation:none}}
+@media(prefers-reduced-motion:reduce){.qnext{animation:none}.qscene.talking .qchar,.qscene.talking .qname{animation:none}}
 @media(max-width:700px){.qscene{padding:18px 14px 24px}.qbox{padding:36px 22px 40px;margin-left:4px;margin-right:4px}.qchar{margin-bottom:-52px}}
 .foot{position:relative;margin:48px 12px 12px;padding:56px 0 24px;border-radius:30px;overflow:hidden;color:#fff;background:linear-gradient(180deg,rgba(33,84,206,.9),rgba(33,84,206,.82)),url(assets/sky-dither.png) center/cover no-repeat,#3169d4;image-rendering:pixelated}
 .foot-in{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}
@@ -710,7 +717,7 @@ function heroLoop(now){
    el.style.opacity=e.toFixed(2);
    el.style.visibility=Math.abs(x)>half?'hidden':'visible';
    const fr=Math.abs(a)<STEP/2;el.classList.toggle('front',fr);if(fr)front=i});
-  if(front!==lastFront&&front>=0){lastFront=front;const c=HC[front];lbl.textContent=c.name+' · tap to '+(c.t==='play'?'play':'zoom')}
+  if(front!==lastFront&&front>=0){if(lastFront>=0&&(drag||now-lastAct<1800)&&window.__tick)window.__tick();lastFront=front;const c=HC[front];lbl.textContent=c.name+' · tap to '+(c.t==='play'?'play':'zoom')}
  }
  requestAnimationFrame(heroLoop)}
 requestAnimationFrame(heroLoop);
@@ -807,11 +814,11 @@ scenes.forEach(function(s,i){
   s._txt=q.innerHTML.replace(/<br\s*\/?>/g,'\n').replace(/<[^>]+>/g,'');
   s._q=q;s._i=i;s._done=false;s._timer=null;
 });
-function finish(s){clearTimeout(s._timer);s._timer=null;s._done=true;s._q.innerHTML=s._full;s._q.style.minHeight=''}
+function finish(s){s.classList.remove('talking');clearTimeout(s._timer);s._timer=null;s._done=true;s._q.innerHTML=s._full;s._q.style.minHeight=''}
 function type(s){
   if(s._done||s._timer!==null)return;
   if(RM){finish(s);return}
-  var q=s._q;q.style.minHeight=q.offsetHeight+'px';
+  var q=s._q;q.style.minHeight=q.offsetHeight+'px';s.classList.add('talking');
   var n=0,txt=s._txt;q.textContent='';
   function step(){
     n++;
@@ -857,6 +864,12 @@ function tone(c,t,f1,f2,len,type,vol){
   g.gain.exponentialRampToValueAtTime(.0001,t+len);
   o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+len+.02);
 }
+window.__tick=function(){
+  if(window.__sfxOn===false)return;
+  var c=ac();if(!c)return;
+  if(c.state==='suspended')c.resume();
+  var t=c.currentTime;tone(c,t,980,620,.035,'square',.022);
+};
 function click(strong){
   if(window.__sfxOn===false)return;
   var c=ac();if(!c)return;
