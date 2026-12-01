@@ -322,6 +322,8 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
 @keyframes qtalk{0%{transform:translateY(0) scaleY(1)}100%{transform:translateY(-8px) scaleY(1.02)}}
 @keyframes qtalk2{0%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-6px) rotate(0)}100%{transform:translateY(0) rotate(1.5deg)}}
 @keyframes qname{0%{transform:translateY(0)}100%{transform:translateY(-2px)}}
+.qscene[data-q="2"].talking .qchar{animation:qtalk3 .3s steps(2,jump-none) infinite}
+@keyframes qtalk3{0%{transform:translateY(0) scale(1)}100%{transform:translateY(-5px) scale(1.025)}}
 .qnext{position:absolute;right:22px;bottom:14px;color:#2f5fe0;font:16px/1 var(--pix);animation:qb 1s steps(2) infinite}
 .qscene{display:none}.qscene.on{display:flex}
 .qctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px}
@@ -330,7 +332,7 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
 .qb:hover{transform:translateY(-2px)}
 .qb:focus-visible{outline:3px solid var(--yel-d);outline-offset:4px}
 @keyframes qb{50%{transform:translateY(5px)}}
-@media(prefers-reduced-motion:reduce){.qnext{animation:none}.qscene.talking .qchar,.qscene.talking .qname{animation:none}}
+@media(prefers-reduced-motion:reduce){.qnext{animation:none}.qscene.talking .qchar,.qscene[data-q="2"].talking .qchar,.qscene.talking .qname{animation:none}}
 @media(max-width:700px){.qscene{padding:18px 14px 24px}.qbox{padding:36px 22px 40px;margin-left:4px;margin-right:4px}.qchar{margin-bottom:-52px}}
 .foot{position:relative;margin:48px 12px 12px;padding:56px 0 24px;border-radius:30px;overflow:hidden;color:#fff;background:linear-gradient(180deg,rgba(33,84,206,.9),rgba(33,84,206,.82)),url(assets/sky-dither.png) center/cover no-repeat,#3169d4;image-rendering:pixelated}
 .foot-in{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}
@@ -426,7 +428,17 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
         <span class="qnext" aria-hidden="true">▼</span>
       </div>
     </figure>
-    <div class="qctl" role="tablist" aria-label="Recommendations"><button type="button" class="qb on" data-i="0" role="tab" aria-selected="true">Regina</button><button type="button" class="qb" data-i="1" role="tab" aria-selected="false">Gabrielle</button><button type="button" class="qb qn" aria-label="Next recommendation">Next ▶</button></div>
+    <figure class="qscene" data-q="2">
+      <img class="qchar" src="assets/aprilia.png" alt="Pixel-art portrait of Aprilia Anemas" width="270" height="270">
+      <div class="qbox">
+        <figcaption class="qname">Aprilia Anemas</figcaption>
+        <blockquote>It was a pleasure working with Ruben. He’s creative, collaborative, and great at turning ideas into engaging visuals for social media. Highly recommended!</blockquote>
+        <p class="qrole">Digital Marketing · LinkedIn recommendation, Dec 2026</p>
+        <a class="qlink" href="https://www.linkedin.com/in/aprilia-anemas-223351152/" target="_blank" rel="noopener">View on LinkedIn ↗</a>
+        <span class="qnext" aria-hidden="true">▼</span>
+      </div>
+    </figure>
+    <div class="qctl" role="tablist" aria-label="Recommendations"><button type="button" class="qb on" data-i="0" role="tab" aria-selected="true">Regina</button><button type="button" class="qb" data-i="1" role="tab" aria-selected="false">Gabrielle</button><button type="button" class="qb" data-i="2" role="tab" aria-selected="false">Aprilia</button><button type="button" class="qb qn" aria-label="Next recommendation">Next ▶</button></div>
     </div>
   </section>
 
@@ -795,7 +807,7 @@ document.addEventListener('visibilitychange',function(){if(!ready)return;if(docu
 var scenes=[].slice.call(document.querySelectorAll('.qscene'));if(!scenes.length)return;
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,ctx=null,SPEED=20;
 /* two different high-pitched voices: Regina is a bright square blip, Gabrielle a higher, softer triangle chirp */
-var VOICE={0:{f:880,type:'square',bend:1.12,vol:.03,len:.07},1:{f:1380,type:'triangle',bend:1.3,vol:.06,len:.09}};
+var VOICE={0:{f:880,type:'square',bend:1.12,vol:.03,len:.07},1:{f:1380,type:'triangle',bend:1.3,vol:.06,len:.09},2:{f:1120,type:'sawtooth',bend:.82,vol:.016,len:.065}};
 function ac(){if(!ctx){try{ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){ctx=false}}return ctx}
 function blip(v,n){
   if(window.__sfxOn===false)return;
