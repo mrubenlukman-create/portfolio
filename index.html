@@ -829,6 +829,7 @@ scenes.forEach(function(s,i){
   s._q=q;s._i=i;s._done=false;s._timer=null;
 });
 function finish(s){s.classList.remove('talking');clearTimeout(s._timer);s._timer=null;s._done=true;s._q.innerHTML=s._full;s._q.style.minHeight=''}
+function reset(s){clearTimeout(s._timer);s._timer=null;s._done=false;s.classList.remove('talking');s._q.innerHTML=s._full;s._q.style.minHeight=''}
 function type(s){
   if(s._done||s._timer!==null)return;
   if(RM){finish(s);return}
@@ -849,11 +850,14 @@ var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es
 scenes.forEach(function(s){
   if(io)io.observe(s);
   new MutationObserver(function(){
+    if(!s.classList.contains('on')){if(s._done||s._timer!==null)reset(s);return}
     if(!visible(s))return;
     var r=s.getBoundingClientRect();
     if(!io||(r.top<innerHeight*.7&&r.bottom>innerHeight*.2))type(s);
   }).observe(s,{attributes:true,attributeFilter:['class']});
 });
+/* going to another page and back replays the speaker */
+addEventListener('hashchange',function(){scenes.forEach(function(s){if(s._done||s._timer!==null)reset(s)})});
 /* tap the box to finish the line; tap again for the next speaker */
 document.addEventListener('click',function(e){
   var box=e.target.closest&&e.target.closest('.qbox');if(!box)return;
