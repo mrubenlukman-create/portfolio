@@ -608,7 +608,7 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
 
 <div class="lb" id="lb"><button class="x" aria-label="Close">✕</button><button class="nv pv" aria-label="Previous">‹</button><img id="lbi" alt=""><button class="nv nx" aria-label="Next">›</button><div class="ct" id="lbc"></div><a class="btn s lbl" id="lbl" target="_blank" rel="noopener" hidden>View original ↗</a></div>
 <div class="toast" id="toast">Email copied</div>
-<button type="button" class="bgm" id="bgm" aria-pressed="true" title="Background music: Dreaming Pixels by HamRane (YouTube, no copyright)"><i>♪</i><span>Music on</span></button>
+<button type="button" class="bgm" id="bgm" aria-pressed="false" title="Background music: Dreaming Pixels by HamRane (YouTube, no copyright)"><i>♪</i><span>Music off</span></button>
 <div id="bgmplayer" aria-hidden="true"></div>
 
 <script src="art-data.js"></script>
@@ -780,8 +780,8 @@ var n=document.querySelector('.qn');if(n)n.addEventListener('click',function(){s
 sc.forEach(function(s){s.addEventListener('click',function(e){if(e.target.closest('.qbox'))show(cur+1)})});})();
 </script>
 <script>
-(function(){var btn=document.getElementById('bgm'),lab=btn.querySelector('span'),yt=null,ready=false,want=true,VOL=12,gest=false,hold=false;
-try{if(sessionStorage.getItem('bgm')==='off')want=false}catch(e){}
+(function(){var btn=document.getElementById('bgm'),lab=btn.querySelector('span'),yt=null,ready=false,want=false,VOL=3,gest=false,hold=false;
+try{if(sessionStorage.getItem('bgm')==='on')want=true}catch(e){}
 function ui(){window.__sfxOn=want&&!hold;btn.classList.toggle('on',want&&!hold);btn.setAttribute('aria-pressed',want);lab.textContent=hold&&want?'Music paused':(want?'Music on':'Music off')}
 function save(){try{sessionStorage.setItem('bgm',want?'on':'off')}catch(e){}}
 function playing(){return ready&&yt.getPlayerState&&yt.getPlayerState()===1}
