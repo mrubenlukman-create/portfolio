@@ -305,7 +305,7 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
 .who span{color:var(--mut);font-size:14px}
 .quote{padding-top:90px;padding-bottom:90px;text-align:center}
 .qscene{position:relative;display:flex;flex-direction:column;max-width:940px;margin:36px auto 0;padding:26px 26px 30px;border-radius:0;text-align:left;overflow:hidden;background:linear-gradient(180deg,rgba(47,95,224,.35),rgba(47,95,224,.15)),url(assets/sky-dither.png) center/cover no-repeat,#9fc0ff;image-rendering:pixelated;box-shadow:0 0 0 4px #2f5fe0,0 0 0 8px #1b3aa6,0 14px 0 8px rgba(27,58,166,.25)}
-.qchar{display:block;align-self:flex-end;width:min(270px,62vw);height:auto;margin:0 6px -64px 0;position:relative;z-index:1;image-rendering:pixelated;filter:drop-shadow(0 6px 0 rgba(27,58,166,.28))}
+.qchar{display:block;align-self:flex-start;width:min(270px,62vw);height:auto;margin:0 0 -64px 6px;position:relative;z-index:1;image-rendering:pixelated;filter:drop-shadow(0 6px 0 rgba(27,58,166,.28))}
 .qbox{position:relative;z-index:2;margin-top:0;padding:40px 40px 34px;background:#fff;color:#1b3aa6;box-shadow:0 -4px 0 0 #2f5fe0,0 4px 0 0 #2f5fe0,-4px 0 0 0 #2f5fe0,4px 0 0 0 #2f5fe0,0 -8px 0 0 #1b3aa6,0 8px 0 0 #1b3aa6,-8px 0 0 0 #1b3aa6,8px 0 0 0 #1b3aa6;margin-left:8px;margin-right:8px}
 .qbox:after{content:'';position:absolute;inset:6px;border:2px solid #dbe4fb;pointer-events:none}
 .qname{position:absolute;top:-26px;left:26px;z-index:3;padding:7px 16px;background:var(--yel);color:#1b2a6b;font:600 20px/1 var(--pix);box-shadow:0 -4px 0 0 #2f5fe0,-4px 0 0 0 #2f5fe0,4px 0 0 0 #2f5fe0,0 -8px 0 0 #1b3aa6,-8px 0 0 0 #1b3aa6,8px 0 0 0 #1b3aa6}
@@ -329,7 +329,7 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
 .qb:focus-visible{outline:3px solid var(--yel-d);outline-offset:4px}
 @keyframes qb{50%{transform:translateY(5px)}}
 @media(prefers-reduced-motion:reduce){.qnext{animation:none}.qscene.talking .qchar,.qscene[data-q="2"].talking .qchar,.qscene.talking .qname{animation:none}}
-@media(max-width:700px){.qscene{padding:12px 10px 18px}.qbox{padding:28px 16px 30px;margin-left:2px;margin-right:2px}.qchar{width:150px;margin-bottom:-34px}.qname{font-size:16px;top:-22px;left:16px}.qbox blockquote{font-size:14.5px;line-height:1.55;max-height:210px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}.qrole{margin-top:12px;font-size:12px}.qlink{margin-top:8px}.qnext{bottom:8px}}
+@media(max-width:700px){.qscene{padding:12px 10px 18px}.qbox{padding:28px 16px 30px;margin-left:2px;margin-right:2px}.qchar{width:150px;margin:0 6px -34px 0;align-self:flex-end}.qname{font-size:16px;top:-22px;left:16px}.qbox blockquote{font-size:14.5px;line-height:1.55;max-height:210px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}.qrole{margin-top:12px;font-size:12px}.qlink{margin-top:8px}.qnext{bottom:8px}}
 .foot{position:relative;margin:48px 12px 12px;padding:56px 0 24px;border-radius:30px;overflow:hidden;color:#fff;background:linear-gradient(180deg,rgba(33,84,206,.9),rgba(33,84,206,.82)),url(assets/sky-dither.png) center/cover no-repeat,#3169d4;image-rendering:pixelated}
 .foot-in{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}
 .foot-brand b{display:block;font:600 28px/1.1 var(--pix);letter-spacing:.01em}
