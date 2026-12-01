@@ -232,11 +232,11 @@ footer{text-align:center;font-size:13px;color:var(--mut);padding:30px 20px 100px
 .lb .ct{color:#b8bdd4;font-size:14px}
 .lb .lbl{padding:9px 20px;font-size:14px;margin-top:2px}.lb .lbl[hidden]{display:none}
 .bgm{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:8px;font:600 15px/1 var(--pix);letter-spacing:.01em;padding:11px 18px;border:0;border-radius:99px;background:#fff;color:var(--btn-d);cursor:pointer;box-shadow:0 0 0 3px var(--btn),0 5px 0 3px var(--btn-d)}
-.bgm:hover{transform:translateY(-2px)}.bgm:focus-visible{outline:3px solid var(--yel-d);outline-offset:4px}
+.bgm#sfx{bottom:72px}.bgm:hover{transform:translateY(-2px)}.bgm:focus-visible{outline:3px solid var(--yel-d);outline-offset:4px}
 .bgm.on{background:var(--yel);color:#1b2a6b}
 .bgm i{font-style:normal;display:inline-block}.bgm.on i{animation:bgmb .8s steps(2) infinite}@keyframes bgmb{50%{transform:translateY(-3px)}}
 #bgmplayer{position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
-@media(max-width:760px){.bgm{right:12px;bottom:84px;padding:10px 14px 8px;font-size:13px}}
+@media(max-width:760px){.bgm#sfx{bottom:128px}.bgm{right:12px;bottom:84px;padding:10px 14px 8px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.bgm.on i{animation:none}}
 .toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--btn);color:#fff;box-shadow:0 4px 0 var(--btn-d);padding:11px 22px;border-radius:99px;font-weight:500;opacity:0;pointer-events:none;transition:.3s;z-index:120}
 .toast.on{opacity:1;transform:translateX(-50%)}
@@ -609,6 +609,7 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,#d2db
 <div class="lb" id="lb"><button class="x" aria-label="Close">✕</button><button class="nv pv" aria-label="Previous">‹</button><img id="lbi" alt=""><button class="nv nx" aria-label="Next">›</button><div class="ct" id="lbc"></div><a class="btn s lbl" id="lbl" target="_blank" rel="noopener" hidden>View original ↗</a></div>
 <div class="toast" id="toast">Email copied</div>
 <button type="button" class="bgm" id="bgm" aria-pressed="false" title="Background music: Dreaming Pixels by HamRane (YouTube, no copyright)"><i>♪</i><span>Music off</span></button>
+<button type="button" class="bgm" id="sfx" aria-pressed="true" title="Testimonial voices and click sounds"><i>♪</i><span>Voice on</span></button>
 <div id="bgmplayer" aria-hidden="true"></div>
 
 <script src="art-data.js"></script>
@@ -782,7 +783,11 @@ sc.forEach(function(s){s.addEventListener('click',function(e){if(e.target.closes
 <script>
 (function(){var btn=document.getElementById('bgm'),lab=btn.querySelector('span'),yt=null,ready=false,want=false,VOL=3,gest=false,hold=false;
 try{if(sessionStorage.getItem('bgm')==='on')want=true}catch(e){}
-function ui(){window.__sfxOn=want&&!hold;btn.classList.toggle('on',want&&!hold);btn.setAttribute('aria-pressed',want);lab.textContent=hold&&want?'Music paused':(want?'Music on':'Music off')}
+var fx=true;try{if(sessionStorage.getItem('sfx')==='off')fx=false}catch(e){}
+var fb=document.getElementById('sfx'),fl=fb.querySelector('span');
+function fui(){window.__sfxOn=fx&&!hold;fb.classList.toggle('on',fx&&!hold);fb.setAttribute('aria-pressed',fx);fl.textContent=hold&&fx?'Voice paused':(fx?'Voice on':'Voice off')}
+fb.addEventListener('click',function(){fx=!fx;try{sessionStorage.setItem('sfx',fx?'on':'off')}catch(e){}fui()});
+function ui(){fui();btn.classList.toggle('on',want&&!hold);btn.setAttribute('aria-pressed',want);lab.textContent=hold&&want?'Music paused':(want?'Music on':'Music off')}
 function save(){try{sessionStorage.setItem('bgm',want?'on':'off')}catch(e){}}
 function playing(){return ready&&yt.getPlayerState&&yt.getPlayerState()===1}
 function go(){if(ready&&want&&!hold){yt.setVolume(VOL);yt.playVideo()}}
@@ -895,7 +900,7 @@ function click(strong){
 document.addEventListener('click',function(e){
   if(e.button>0)return;
   var el=e.target.closest&&e.target.closest(SEL);
-  if(!el||el.id==='bgm'||el.disabled)return;
+  if(!el||el.id==='bgm'||el.id==='sfx'||el.disabled)return;
   var n=performance.now();if(n-last<60)return;last=n;
   click(!!el.closest('.btn,.cta,.qb,.fb,.tab'));
 },true);
